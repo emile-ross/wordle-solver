@@ -1,6 +1,7 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 
+
 fn main()
 {
     // arguments_parsing(std::env::args().collect());
@@ -29,9 +30,9 @@ fn _arguments_parsing(argv: Vec<String>)
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate()
     {
-        if arg == "-w" || arg == "--word-list"
+        if arg == "-v" || arg == "--version"
         {
-            println!("Argument is -w at pos {}", i);
+            println!("version {}", env!("CARGO_PKG_VERSION"));
         }
     }
 }
