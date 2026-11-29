@@ -4,7 +4,7 @@ use std::os::raw::{c_char, c_int};
 
 fn main()
 {
-    // arguments_parsing(std::env::args().collect());
+    arguments_parsing(std::env::args().collect());
 
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
@@ -25,10 +25,10 @@ fn main()
     }
 }
 
-fn _arguments_parsing(argv: Vec<String>)
+fn arguments_parsing(argv: Vec<String>)
 {
     /* iterates over the argument array with the i iterator */
-    for (i, arg) in argv.iter().enumerate()
+    for (_i, arg) in argv.iter().enumerate()
     {
         if arg == "-v" || arg == "--version"
         {
