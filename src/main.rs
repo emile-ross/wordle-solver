@@ -1,5 +1,6 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
+use std::process::exit;
 
 
 fn main()
@@ -33,10 +34,9 @@ fn arguments_parsing(argv: Vec<String>)
         if arg == "-v" || arg == "--version"
         {
             println!("version {}", env!("CARGO_PKG_VERSION"));
+            exit(0);
         }
     }
 }
 
-unsafe extern "C" {
-    fn c_main(argc: c_int, argv: *const *const c_char) -> c_int;
-}
+unsafe extern "C" { fn c_main(argc: c_int, argv: *const *const c_char) -> c_int; }

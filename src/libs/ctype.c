@@ -24,6 +24,5 @@ char up_letter(int ch)
 		exit(EXIT_FAILURE);
 	}
 
-
 	return (char)ch;
 }

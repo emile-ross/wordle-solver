@@ -63,7 +63,6 @@ struct data_for_parsing *convert_to_struct(size_t *p_num_entries, const bool lis
 			}
 			else
 			{
-				printf("No flag found\n");
 				if (list_specified)
 				{
 					if (cmp(argv[arg_i], "--word-list", "-w"))
@@ -151,8 +150,11 @@ struct data_for_parsing *convert_to_struct(size_t *p_num_entries, const bool lis
 		}
 	}
 
-	printf("%d is the index\n", data_ptr[0].index);
-	printf("%c is the character\n", data_ptr[0].character);
+	if (verbose)
+	{
+		printf("%d is the index\n", data_ptr[0].index);
+		printf("%c is the character\n", data_ptr[0].character);
+	}
 
 	*p_num_entries = (unsigned)(i + 1);
 	return data_ptr;
