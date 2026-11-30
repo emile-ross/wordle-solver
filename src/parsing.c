@@ -171,10 +171,10 @@ int parsing(struct prs_args parsing_args, struct data_for_parsing query_data, ui
 	}
 	case undefined:
 		fprintf(stderr, "error: undefined case in parsing.c switch()\n");
-		exit(1);
+		exit(EXIT_FAILURE);
 	default:
 		fprintf(stderr, "error: unknown case in switch (parsing.c)\n");
-		exit(1);
+		exit(EXIT_FAILURE);
 	}
 
 	if (*(parsing_args.first_exec))
@@ -207,13 +207,13 @@ int parsing(struct prs_args parsing_args, struct data_for_parsing query_data, ui
 	/* display verbose message if verbose mode is enabled */
 	if (verbose)
 	{
-		bool letter_is_indexed = true;
-		if (query_data.type == absent || query_data.type == include)
+		bool letter_is_looked_up = false;
+		if (query_data.type == strict || query_data.type == include)
 		{
-			letter_is_indexed = false;
+			letter_is_looked_up = true;
 		}
 
-		verbose_printing(mode_to_text(query_data.type), letter_indexed, index, *num_possible_answers, letter_is_indexed);
+		verbose_printing(mode_to_text(query_data.type), letter_indexed, index, *num_possible_answers, letter_is_looked_up);
 	}
 	/* incrementing arg_r is useless since we now handle parsing the user input in march_store.c */
 	

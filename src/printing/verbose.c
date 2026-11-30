@@ -31,40 +31,37 @@ void verbose_printing(const char *restrict flag, const char letter, int indexed_
 	}
 	else
 		verbose_print(UDRL_S BOLD_S"%d", affected_words);
-	verbose_print(" word");
 
+	verbose_print(" word");
+	
 	/* craft sentence with appropriate words
 	 * make sure it is grammatically correct (plural and negative statements) */
-
+	
 	if (affected_words != 1)
-    	{
 		verbose_print("s");
-    	}
-
-    	if (letter_is_present)
-    	    	verbose_print(" with ");
-    	else
-    	    	verbose_print(" without ");
-
-    	verbose_print(UDRL_S BOLD_S"%c"STYLE_END" ", letter);
-
+	
+	if (letter_is_present)
+	    	verbose_print(" with ");
+	else
+	    	verbose_print(" without ");
+	
+	verbose_print(UDRL_S BOLD_S"%c"STYLE_END" ", letter);
+	
 	/* add colour to options */
-    	if (indexed_letter_value != -1)
-    	{
+	if (indexed_letter_value != -1)
+	{
 		/* in order to make it more user friendly because the user inputs a value 1-5 not 0-4 */
-    	    	indexed_letter_value++; 
-    	    	verbose_print("at index "UDRL_S BOLD_S"%d", indexed_letter_value);
-    	}
-
+		indexed_letter_value++; 
+		verbose_print("at position "UDRL_S BOLD_S"%d", indexed_letter_value);
+	}
+	
 	verbose_print(" to be moved to the filtered array");
-
+	
 	/* decrease the indenting by one */
 	int temp_indenting = indenting;
 	if (indenting >= 2)
-	{
 		temp_indenting--;
-	}
-
+	
 	for (int i = 0; i < temp_indenting; i++)
 	{
 		printf("\n");
