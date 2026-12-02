@@ -1,7 +1,5 @@
 BINARY_FILE = wordle-solver
 
-WORD_DIR := src/word-lists
-
 # printing
 # found at /src/printing/*
 libs_filenames := ctype compare 
@@ -40,9 +38,6 @@ OUT = -o $(BINARY_FILE)
 wordle:
 	cargo clean
 	cargo build --release -vv
-
-install: wordle
-	sudo cp -f $(BINARY_FILE) /usr/bin/
 
 # used for the base and base-e recipes
 all_flags_cmd = $(CC) $(OUT) $(ALL_FLAGS)

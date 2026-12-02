@@ -127,7 +127,8 @@ void command_parsing(int num_args, int arg_r, const char *restrict arguments[], 
 
 		for (size_t i = 0; i < num_entries - 1; i++)
 		{
-			printf("index is %d\n", data[i].index);
+			if (verbose)
+				printf("index is %d\n", data[i].index);
 			parsing(parsing_arguments, data[i], num_possible_answers);
 		}
 
