@@ -18,12 +18,13 @@ int c_main(const int argc, const char *restrict argv[])
 
 		if (parsing_data == NULL)
 		{
+			bool first_exec = true;
 			struct prs_args parsing_arguments = 
 			{
 				&arg_r,
 				word_list,
 				num_args,
-				&first_execution
+				&first_exec
 			};
 
 			for (size_t i = 0; i < num_entries - 1; i++)
