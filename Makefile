@@ -54,15 +54,6 @@ base-e:
 base:
 	$(all_flags_cmd) $(ALL_FP)  -Werror -g
 
-print:
-	$(all_flags_cmd) $(PRINTING_FP)
-
-mem:
-	$(all_flags_cmd) $(MEMORY_FP)
-
-lists:
-	$(all_flags_cmd) $(LISTS_FP)
-
 android: wordle
 	cp -f $(BINARY_FILE) ~
 	chmod u+x ~/$(BINARY_FILE)
