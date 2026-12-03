@@ -16,7 +16,7 @@ int c_main(const int argc, const char *restrict argv[])
 		 * in order to then dereference the address */
 		command_data *data = command_parsing(argc, flag_r, argv, &find_match_mode);
 
-		if (parsing_data == NULL)
+		if (data != NULL)
 		{
 			bool first_exec = true;
 			struct prs_args parsing_arguments = 

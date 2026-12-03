@@ -81,5 +81,5 @@ struct data_for_parsing
 typedef struct
 {
 	struct data_for_parsing *search_data;
-	int num_entries;
+	size_t num_entries;
 } command_data;
