@@ -77,3 +77,9 @@ struct data_for_parsing
 	int index;
 	char character;
 };
+
+typedef struct
+{
+	struct data_for_parsing *search_data;
+	int num_entries;
+} command_data;

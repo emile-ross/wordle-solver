@@ -14,7 +14,7 @@ int c_main(const int argc, const char *restrict argv[])
 		int flag_r = ARGS_BEFORE_FLAG_BASE;
 		/* execute command parsing and provide the address of find_match_mode
 		 * in order to then dereference the address */
-		struct data_for_parsing *data = command_parsing(argc, flag_r, argv, &find_match_mode, &num_possible_answers);
+		command_data *data = command_parsing(argc, flag_r, argv, &find_match_mode, &num_possible_answers);
 
 		if (parsing_data == NULL)
 		{
@@ -31,7 +31,7 @@ int c_main(const int argc, const char *restrict argv[])
 			{
 				if (verbose)
 					printf("index is %d\n", data[i].index);
-				parsing(parsing_arguments, data[i], num_possible_answers);
+				parsing(parsing_arguments, data[i], &num_possible_answers);
 			}
 
 		free(data);
@@ -47,4 +47,3 @@ int c_main(const int argc, const char *restrict argv[])
 
 	return 0;
 }
-
