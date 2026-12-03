@@ -39,4 +39,10 @@ fn arguments_parsing(argv: Vec<String>)
     }
 }
 
+fn get_letter(data_ch: &mut char, argument: String)
+{
+    let char_vec: Vec<char> = argument.chars().collect();
+    *data_ch = char_vec[0];
+}
+
 unsafe extern "C" { fn c_main(argc: c_int, argv: *const *const c_char) -> c_int; }
