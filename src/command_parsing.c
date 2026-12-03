@@ -5,7 +5,7 @@
 bool valid_expression;
 bool append_flag_ignore_msg;
 
-struct data_for_parsing *command_parsing(int num_args, int arg_r, const char *restrict arguments[], bool *find_match_mode)
+command_data *command_parsing(int num_args, int arg_r, const char *restrict arguments[], bool *find_match_mode)
 {
 	bool first_execution = true;
 
@@ -115,7 +115,14 @@ struct data_for_parsing *command_parsing(int num_args, int arg_r, const char *re
 	{
 		size_t num_entries = 0;
 		/* convert_to_struct() returns a pointer to an array of structs allocated on the heap */
-		struct data_for_parsing *data = convert_to_struct(&num_entries, word_list_is_specified, arguments, num_args, arg_r);
+		
+		command_data data = 
+		{
+			convert_to_struct(&num_entries, word_list_is_specified, arguments, num_args, arg_r),
+			0
+		};
+
+		data.num_entries = num_entries;
 		return data;
 	}
 	else

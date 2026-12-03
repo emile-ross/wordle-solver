@@ -14,7 +14,7 @@ int c_main(const int argc, const char *restrict argv[])
 		int flag_r = ARGS_BEFORE_FLAG_BASE;
 		/* execute command parsing and provide the address of find_match_mode
 		 * in order to then dereference the address */
-		command_data *data = command_parsing(argc, flag_r, argv, &find_match_mode, &num_possible_answers);
+		command_data *data = command_parsing(argc, flag_r, argv, &find_match_mode);
 
 		if (parsing_data == NULL)
 		{
@@ -23,7 +23,7 @@ int c_main(const int argc, const char *restrict argv[])
 			{
 				&arg_r,
 				word_list,
-				num_args,
+				argc,
 				&first_exec
 			};
 
