@@ -30,9 +30,12 @@ int c_main(const int argc, const char *restrict argv[])
 			for (size_t i = 0; i < num_entries - 1; i++)
 			{
 				if (verbose)
-					printf("index is %d\n", data[i].index);
-				parsing(parsing_arguments, data[i], &num_possible_answers);
+					printf("index is %d\n", data->search_data[i].index);
+				parsing(parsing_arguments, data->search_data[i], &num_possible_answers);
 			}
+		}
+		
+		free(data->search_data);
 
 		free(data);
 	}
