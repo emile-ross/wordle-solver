@@ -2,7 +2,6 @@ use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
 
-
 fn main()
 {
     arguments_parsing(std::env::args().collect());
@@ -16,7 +15,6 @@ fn main()
         .map(|arg| arg.as_ptr())
         .collect();
 
-
     argv.push(std::ptr::null());
 
     let argc = (arguments.len()) as c_int;
@@ -29,10 +27,8 @@ fn main()
 fn arguments_parsing(argv: Vec<String>)
 {
     /* iterates over the argument array with the i iterator */
-    for (_i, arg) in argv.iter().enumerate()
-    {
-        if arg == "-v" || arg == "--version"
-        {
+    for (_i, arg) in argv.iter().enumerate() {
+        if arg == "-v" || arg == "--version" {
             println!("version {}", env!("CARGO_PKG_VERSION"));
             exit(0);
         }

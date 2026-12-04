@@ -122,6 +122,8 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 		data->search_data = convert_to_struct(&num_entries, word_list_is_specified, arguments, num_args, arg_r);
 		data->num_entries = num_entries;
 
+		data->list = word_list;
+
 		return data;
 	}
 	else
@@ -271,13 +273,9 @@ bool check_for_pkg(const char *restrict cmd)
 {
 	/* default is true */
 	if (cmp(cmd, "wordle-solver", "wordle"))
-	{
 		return true;
-	}
 	else if (cmp(cmd, "./wordle-solver", "./wordle"))
-	{
 		return false;
-	}
 	else if (strlen(cmd) >= 2)
 	{
 		if ((cmd[0] == '.') && (cmd[1] == '/'))
