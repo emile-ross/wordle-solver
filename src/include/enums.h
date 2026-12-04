@@ -56,7 +56,7 @@ typedef enum
 
 struct prs_args
 {
-	int *flag_r;
+	uint32_t *flag_r;
 	ALL_WORD_LISTS w_list;
 	int num_args;
 	bool *first_exec;

@@ -127,8 +127,10 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 		if (arg_r < 0)
 		{
 			fprintf(stderr, "arg read index is unsigned (%d)\n", arg_r);
+			free(data);
+			exit(EXIT_FAILURE);
 		}
-		data->current_read = arg_r;
+		data->current_read = (unsigned)arg_r;
 
 		return data;
 	}

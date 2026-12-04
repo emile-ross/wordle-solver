@@ -21,22 +21,20 @@ int c_main(const int argc, const char *restrict argv[])
 			bool first_exec = true;
 			struct prs_args parsing_arguments = 
 			{
-				&arg_r,
+				&data->current_read,
 				data->list,
 				argc,
 				&first_exec
 			};
 
-			for (size_t i = 0; i < num_entries - 1; i++)
+			for (size_t i = 0; i < data->num_entries - 1; i++)
 			{
 				if (verbose)
 					printf("index is %d\n", data->search_data[i].index);
 				parsing(parsing_arguments, data->search_data[i], &num_possible_answers);
 			}
 		}
-		
 		free(data->search_data);
-
 		free(data);
 	}
 	else
