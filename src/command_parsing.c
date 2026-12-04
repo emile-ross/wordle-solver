@@ -119,10 +119,16 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 
 		command_data *data = smalloc(sizeof(command_data));
 
+		/* parse all arguments and convert to readable data */
 		data->search_data = convert_to_struct(&num_entries, word_list_is_specified, arguments, num_args, arg_r);
 		data->num_entries = num_entries;
 
 		data->list = word_list;
+		if (arg_r < 0)
+		{
+			fprintf(stderr, "arg read index is unsigned (%d)\n", arg_r);
+		}
+		data->current_read = arg_r;
 
 		return data;
 	}

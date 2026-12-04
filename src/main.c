@@ -22,7 +22,7 @@ int c_main(const int argc, const char *restrict argv[])
 			struct prs_args parsing_arguments = 
 			{
 				&arg_r,
-				word_list,
+				data->list,
 				argc,
 				&first_exec
 			};

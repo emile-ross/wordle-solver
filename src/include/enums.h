@@ -83,4 +83,5 @@ typedef struct
 	struct data_for_parsing *search_data;
 	size_t num_entries;
 	ALL_WORD_LISTS list;
+	uint32_t current_read;
 } command_data;
