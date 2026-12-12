@@ -43,9 +43,6 @@ wordle:
 all_flags_cmd = $(CC) $(OUT) $(ALL_FLAGS)
 
 all: base-e
-base-e:
-	$(all_flags_cmd) $(ALL_FP) 
-
 base:
 	$(all_flags_cmd) $(ALL_FP)  -Werror -g
 
