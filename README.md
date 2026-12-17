@@ -22,7 +22,8 @@ yay -S wordle-solver-git
 Anyone can also compile the program from source by cloning this repo and compiling using the makefile
 
 ```sh
-git clone https://github.com/emile-ross/wordle
+git clone https://github.com/emile-ross/wordle-solver
+cd wordle-solver/
 make wordle
 ```
 
@@ -67,7 +68,7 @@ the following command will search for all words (in the nyt word list) with the 
 - first letter is A (-s A 1)
 - second letter is D (-s D 2)
 ```sh
-./wordle -s A 1 -s D 2
+./wordle-solver -s A 1 -s D 2
 ```
 
 ### complex command
@@ -78,7 +79,7 @@ This command searches for all words following these characteristics:
 - the letter Z is not in this word (-a Z)
 
 ```sh
-./wordle -s A 1 -i D -x D 3 -a Z
+./wordle-solver -s A 1 -i D -x D 3 -a Z
 ```
 
 ## real scenario
@@ -89,7 +90,7 @@ Lets say you typed "K I T T Y" as your first guess for the wordle.  If the K in 
 Since K was green and it was the first letter, you can use the flag ``-s K 1`` 
 You can use the ``-i`` & ``-x`` flags because Y was yellow.  The flag ``-i Y`` combined with ``-x Y 5`` narrows down the answer to all words with a Y but no Y as the last letter.  
 
-Full command: ``./wordle -s K 1 -i Y -x Y 5``
+Full command: ``./wordle-solver -s K 1 -i Y -x Y 5``
 
 Command output: 
 
@@ -104,7 +105,7 @@ The ``-v`` flag takes in the word to lookup directly from the command
 
 example command:
 ```sh
-./wordle -v share
+./wordle-solver -v share
 ```
 This command would check if the word "share" can be found in any word list. 
 
@@ -122,22 +123,22 @@ Make sure your word list is sorted in alphabetical order before using it
 
 ### all words
 
-The ``all_words`` list includes a list of [all english words](https://raw.githubusercontent.com/emile-ross/wordle/refs/heads/main/src/word-lists/all_words.c) including some that may be valid only in certain parts of the world.  
+The ``all_words`` list includes a list of [all english words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/all_words.c) including some that may be valid only in certain parts of the world.  
 The ``-w all`` flag specifies the ``all_words`` list.  
 
 ### common words
-The ``common_words`` list is a list of the most [common 5 letter words](https://raw.githubusercontent.com/emile-ross/wordle/refs/heads/main/src/word-lists/common_words.c).  It is shorter than the ``all_words`` list while being longer than the ``myt_words`` list.  
+The ``common_words`` list is a list of the most [common 5 letter words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/common_words.c).  It is shorter than the ``all_words`` list while being longer than the ``myt_words`` list.  
 The ``-w common`` flag specifies the ``common_words`` list.  
 
 ### New York Times words
 
-The ``nyt_words`` list is a list of all possible [New York Times answers](https://raw.githubusercontent.com/emile-ross/wordle/refs/heads/main/src/word-lists/nyt_words.c).  
+The ``nyt_words`` list is a list of all possible [New York Times answers](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/nyt_words.c).  
 This the default word list the program will use whenever you don't specify a word list.  
 The ``-w nyt`` flag specifies the ``nyt_words`` list.  
 
 ### all french words
 
-The ``fr_all_words`` list is a list of [all 5 letter french words](https://raw.githubusercontent.com/emile-ross/wordle/refs/heads/main/src/word-lists/fr_all_words.c).  The ``-w fr`` flag specifies the french word list.  
+The ``fr_all_words`` list is a list of [all 5 letter french words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/fr_all_words.c).  The ``-w fr`` flag specifies the french word list.  
 
 ### all latin words
 
