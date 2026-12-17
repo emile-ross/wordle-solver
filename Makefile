@@ -1,5 +1,4 @@
 BINARY_FILE = wordle-solver
-
 # printing
 # found at /src/printing/*
 libs_filenames := ctype compare 
