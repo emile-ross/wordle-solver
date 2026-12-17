@@ -169,7 +169,7 @@ void err(error_codes error_code)
 		{
 			/* do not call err(MALLOC_FAIL); in order to avoid recursion and a possible stack overflow */
 			fprintf(stderr, "Failed to allocate memory\nThe call to malloc() failed and returned NULL");
-			exit(1);
+			exit(EXIT_FAILURE);
 		}
 	}
 
@@ -194,74 +194,6 @@ void err(error_codes error_code)
     	}
 
 	exit((int)error_code);
-}
-
-void warn(warnings warning_type)
-{
-	/* the message title is displayed for every valid warning */
-	char *warning_message_title = "Warning!";
-
-	bool critical = false;
-	char *message = NULL;
-	char *solution = NULL;
-
-	switch (warning_type)
-	{
-		case draw:
-			message = "the --draw option isn't fully functional yet";
-			solution = "you might encounter some problems/errors with it";
-			break;
-
-		case xdraw:
-			message = "the -x option isn't fully functional yet";
-			solution = "you might encounter some problems/errors with it";
-			break;
-
-		default: 
-			fprintf(stderr, "Unknown warning\n");
-			critical = true;
-			err((error_codes)warning_type);
-			break;
-	}
-
-	if (critical)
-	{
-		/* cast the enum to an int 
-		 * this exits the program if the warning is a critical one */
-		exit((int)warning_type);
-	}
-
-	/* use the message template including the solution if it was specified */
-	if (solution == NULL)
-	{
-		size_t size = initial_string_size;
-		char *warning_message = smalloc(size);
-		const char *warning_message_template = BOLD_S ANSI_RED"%s"STYLE_END ANSI_RED" %s"STYLE_END;
-		safe_write(&warning_message, &size, warning_message_template, warning_message_title, message);
-
-		fprintf(stderr, "%s\n", warning_message);
-		free(warning_message);
-	}
-	else
-	{
-		const char *warning_message_s_template = BOLD_S ANSI_RED"%s"STYLE_END ANSI_RED" %s,\n%s"STYLE_END;
-		int message_size = 1 + snprintf(NULL, 0, warning_message_s_template, warning_message_title, message, solution);
-
-		char *warning_message = malloc((size_t)message_size);
-		int ret = snprintf(warning_message, (size_t)message_size, warning_message_s_template, warning_message_title, message, solution);
-		check_buf(ret, message_size, (void*)warning_message);	/* check buffer for possible truncation  */
-
-		fprintf(stderr, "%s\n", warning_message);
-		free(warning_message);
-	}
-
-	printf("Press any key to continue");
-	getchar();
-
-	for (int i = 0; i < indenting; i++)
-	{
-		printf("\n");
-	}
 }
 
 void help_message(void)
