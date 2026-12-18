@@ -27,9 +27,13 @@ fn main()
 fn arguments_parsing(argv: Vec<String>)
 {
     /* iterates over the argument array with the i iterator */
-    for (_i, arg) in argv.iter().enumerate() {
+    for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
             println!("version {}", env!("CARGO_PKG_VERSION"));
+            exit(0);
+        }
+        else if arg == "-v" || arg == "--validate" {
+
             exit(0);
         }
     }

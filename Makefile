@@ -53,3 +53,4 @@ android: wordle
 
 clean:
 	rm $(BINARY_FILE) *.o
+	cargo clean
