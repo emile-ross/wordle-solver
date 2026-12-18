@@ -18,7 +18,6 @@ fn main()
     argv.push(std::ptr::null());
 
     let argc = (arguments.len()) as c_int;
-
     unsafe {
         c_main(argc, argv.as_ptr());
     }
@@ -32,12 +31,12 @@ fn arguments_parsing(argv: Vec<String>)
             println!("version {}", env!("CARGO_PKG_VERSION"));
             exit(0);
         } else if arg == "-v" || arg == "--validate" {
-            let word = argv.get(i + 1).expect("Error");
-            let c_word = CString::new(word.as_str()).unwrap();
+            let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
+            let up_word = word.to_uppercase();  /* make the word uppercase */
+            let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
             unsafe {
                 validate_word(c_word.as_ptr());
             }
-
             exit(0);
         }
     }

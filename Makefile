@@ -34,9 +34,11 @@ ALL_FP = $(SRC_FP) $(PRINTING_FP) $(MEMORY_FP) $(LISTS_FP) $(LIBS_FP)
 ALL_FLAGS = -Wall -Wextra -Wpedantic -std=c99 -Wconversion -Wshadow -Wswitch-enum
 OUT = -o $(BINARY_FILE)
 
+.PHONY: wordle
 wordle:
 	cargo clean
 	cargo build --release -vv
+	cp target/release/$(BINARY_FILE) .
 
 # used for the base and base-e recipes
 all_flags_cmd = $(CC) $(OUT) $(ALL_FLAGS)
