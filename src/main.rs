@@ -25,6 +25,7 @@ fn main()
 
 fn arguments_parsing(argv: Vec<String>)
 {
+    check_pkg(argv.get(0).expect("Expected a first argument in the command (command name)").clone());
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
@@ -46,6 +47,13 @@ fn get_letter(data_ch: &mut char, argument: String)
 {
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
+}
+
+fn check_pkg(package_name: String)
+{
+    let is_installed: bool = which::which(package_name).is_ok();
+
+    println!("installed: {}", is_installed);
 }
 
 
