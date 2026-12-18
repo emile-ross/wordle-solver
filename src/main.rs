@@ -31,8 +31,12 @@ fn arguments_parsing(argv: Vec<String>)
         if arg == "--version" {
             println!("version {}", env!("CARGO_PKG_VERSION"));
             exit(0);
-        }
-        else if arg == "-v" || arg == "--validate" {
+        } else if arg == "-v" || arg == "--validate" {
+            let word = argv.get(i + 1).expect("Error");
+            let c_word = CString::new(word.as_str()).unwrap();
+            unsafe {
+                validate_word(c_word.as_ptr());
+            }
 
             exit(0);
         }
