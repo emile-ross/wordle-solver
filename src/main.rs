@@ -2,6 +2,8 @@ use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
 
+static VERBOSE : bool = false;
+
 fn main()
 {
     arguments_parsing(std::env::args().collect());
@@ -17,7 +19,7 @@ fn main()
 
     argv.push(std::ptr::null());
 
-    let argc = (arguments.len()) as c_int;
+    let argc : c_int = (arguments.len()) as c_int;
     unsafe {
         c_main(argc, argv.as_ptr());
     }
@@ -25,7 +27,7 @@ fn main()
 
 fn arguments_parsing(argv: Vec<String>)
 {
-    check_pkg(argv.get(0).expect("Expected a first argument in the command (command name)").clone());
+    let _package_installed : bool = check_pkg(argv.get(0).expect("Expected a first argument in the command (command name)").clone());
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
@@ -51,7 +53,7 @@ fn arguments_parsing(argv: Vec<String>)
     }
 }
 
-fn get_letter(data_ch: &mut char, argument: String)
+fn _get_letter(data_ch: &mut char, argument: String)
 {
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
@@ -60,11 +62,13 @@ fn get_letter(data_ch: &mut char, argument: String)
     }
 }
 
-fn check_pkg(package_name: String)
+fn check_pkg(package_name: String) -> bool
 {
     let is_installed: bool = which::which(package_name).is_ok();
-
-    println!("installed: {}", is_installed);
+    if VERBOSE {
+        println!("Package is installed: {}", is_installed);
+    }
+    return is_installed;
 }
 
 unsafe extern "C" {
