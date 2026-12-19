@@ -215,23 +215,15 @@ void invalid_flag(int total_args_index, const uint32_t flag_index, const char *r
 {
 	total_args_index--;
 	/* determine the amount of arguments to print around the value */
-	int num_args_surrounding = command_arguments_context;
+	int num_surround = command_arguments_context;
 
 	printf(ANSI_RED"Invalid flag"STYLE_END": \""BOLD_S"%s"STYLE_END"\" at position %d\n", flag[flag_index], flag_index);
 
-	if (num_args_surrounding > 0)
+	if (num_surround > 0)
 	{
-		uint32_t lower_bound;
-		if (flag_index - num_args_surrounding < 0)
-		{
-			lower_bound = 0;
-		}
-		else 
-		{
-			lower_bound = (unsigned)(flag_index - num_args_surrounding);
-		}
+		uint32_t lower_bound = flag_index < (unsigned)num_surround ? 0 : (unsigned)(flag_index - num_surround);
 
-		int upper_bound = flag_index + num_args_surrounding;
+		int upper_bound = flag_index + num_surround;
 		if (upper_bound > total_args_index)
 		{
 			upper_bound = total_args_index;
@@ -257,7 +249,7 @@ void invalid_flag(int total_args_index, const uint32_t flag_index, const char *r
 	}
 	else
 	{
-		fprintf(stderr, "Invalid num_args_surrounding variable (negative)\n");
+		fprintf(stderr, "Invalid num_surround variable (negative)\n");
 		exit(EXIT_FAILURE);
 	}
 	
