@@ -56,8 +56,6 @@ fn check_pkg(package_name: String)
     println!("installed: {}", is_installed);
 }
 
-
-
 unsafe extern "C" {
     fn c_main(argc: c_int, argv: *const *const c_char) -> c_int;
     fn validate_word(command_word_string: *const c_char);

@@ -103,12 +103,6 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 				 * Valid word list argument: (-w all or something like that) */
 			}
 		}
-		else if (cmp(arguments[i], "-v", "--validate"))
-		{
-			*(find_match_mode) = false; /* We aren't matching words */
-			valid_args_index[n_valid_args] = i;
-			n_valid_args++;
-		}
 	}
 
 	if (*(find_match_mode))
@@ -185,7 +179,8 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 				}
 				else
 				{
-					/* use the length of the buffer directly instead of getting the size of the buffer and using that */
+					/* use the length of the buffer directly instead of getting
+					 * the size of the buffer and using that */
 					for (uint8_t i = 0; i < NUM_LETTERS_WORD; i++)
 					{
 						/* check if the letter indexed is actually a letter */
@@ -202,7 +197,6 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 				}
 			}
 		}
-		validate_word(command_word_string);
 		free(command_word_string);
 	}
 	return NULL;
