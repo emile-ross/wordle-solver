@@ -57,7 +57,6 @@ void set_length(ALL_WORD_LISTS word_list_type, uint32_t *(number_of_words), char
 /* command_parsing.c */
 	command_data *command_parsing(int num_args, int arg_r, const char *restrict arguments[], bool *find_match_mode);
 	char *get_letters(const char *restrict args[], int arg_i, enum parsing_type mode_type, int *index);
-	bool check_for_pkg(const char *restrict cmd);
 
 /* in src/match_store.h */
 	struct data_for_parsing *convert_to_struct(size_t *pentries, const bool list_specified, const char *restrict argv[], const int argc, int arg_i);

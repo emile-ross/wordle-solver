@@ -268,25 +268,3 @@ char *get_letters(const char *restrict args[], int arg_i, enum parsing_type mode
 	printf("string: %s\n", letters_string);
 	return letters_string;	 /* returns a pointer to the string */
 }
-
-bool check_for_pkg(const char *restrict cmd)
-{
-	/* default is true */
-	if (cmp(cmd, "wordle-solver", "wordle"))
-		return true;
-	else if (cmp(cmd, "./wordle-solver", "./wordle"))
-		return false;
-	else if (strlen(cmd) >= 2)
-	{
-		if ((cmd[0] == '.') && (cmd[1] == '/'))
-			return false;
-		else if (cmd[0] == '~')
-			return false;
-		else if (cmd[0] == '/')
-			return false;
-		else
-			return true;
-	}
-	
-	return false;
-}

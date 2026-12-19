@@ -27,7 +27,8 @@ char *word_list_name(ALL_WORD_LISTS word_list_type, void *buf)
 		err(NO_WORD_LIST);
 		exit(EXIT_FAILURE);
 	default:
-		free(buf);
+		if (!buf)
+			free(buf);
 		err(UNKNOWN_WORD_LIST);
 		exit(EXIT_FAILURE);
 	}
