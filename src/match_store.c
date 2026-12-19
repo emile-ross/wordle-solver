@@ -8,7 +8,7 @@ typedef enum
 	EXPECT_INDEX
 } state_type;
 
-struct data_for_parsing *convert_to_struct(size_t *p_num_entries, const bool list_specified, const char *restrict argv[], const int argc, int arg_i)
+struct data_for_parsing *convert_to_struct(size_t *pentries, const bool list_specified, const char *restrict argv[], const int argc, int arg_i)
 {
 	state_type state = EXPECT_FLAG;
 	size_t size_increment = 2;
@@ -156,6 +156,6 @@ struct data_for_parsing *convert_to_struct(size_t *p_num_entries, const bool lis
 		printf("%c is the character\n", data_ptr[0].character);
 	}
 
-	*p_num_entries = (unsigned)(i + 1);
+	*pentries = (unsigned)(i + 1);
 	return data_ptr;
 }

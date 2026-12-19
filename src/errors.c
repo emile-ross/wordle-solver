@@ -132,7 +132,7 @@ void err(error_codes error_code)
 		report_issue = true;
 		break;
 	case MULTI_LET_SUPPORT:
-		write_error("The exclude & strict modes do not support mutiple letter\n");
+		write_error("The exclude & strict modes do not support mutiple letters\n");
 		break;
 
 	case NO_WORD_LIST:
