@@ -221,11 +221,14 @@ void invalid_flag(int total_args_index, int flag_index, const char *restrict fla
 
 	if (num_args_surrounding > 0)
 	{
-		int lower_bound = flag_index - num_args_surrounding;
-
-		if (lower_bound < 0)
+		uint32_t lower_bound;
+		if (flag_index - num_args_surrounding < 0)
 		{
 			lower_bound = 0;
+		}
+		else 
+		{
+			lower_bound = (unsigned)(flag_index - num_args_surrounding);
 		}
 
 		int upper_bound = flag_index + num_args_surrounding;
@@ -237,7 +240,7 @@ void invalid_flag(int total_args_index, int flag_index, const char *restrict fla
 		printf("\nHere’s where the command uses an invalid argument:");
 		printf("\n\""BOLD_S);
 
-		for (int i = lower_bound; i < flag_index; i++)
+		for (uint32_t i = lower_bound; i < flag_index; i++)
 		{
 			printf("%s ", flag[i]);
 		}
@@ -249,7 +252,7 @@ void invalid_flag(int total_args_index, int flag_index, const char *restrict fla
 			printf("%s ", flag[i]);
 		}
 		printf(STYLE_END"\"");
-		for (int i = 0; i < indenting; i++)
+		for (uint32_t i = 0; i < indenting; i++)
 		{
 			printf("\n");
 		}

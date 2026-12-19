@@ -2,6 +2,7 @@ use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
 
+
 fn main()
 {
     arguments_parsing(std::env::args().collect());
