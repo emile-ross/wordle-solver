@@ -46,4 +46,4 @@ char *custom_list_name = "default_custom_list.txt";	/* this file can be created 
 
 
 /* Initialise the program_name variable */
-const char *program_name = "wordle";	/* wordle by default */
+const char *program_name = "wordle-solver";	/* wordle by default */

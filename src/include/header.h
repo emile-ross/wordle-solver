@@ -90,7 +90,6 @@ void set_length(ALL_WORD_LISTS word_list_type, uint32_t *(number_of_words), char
 	extern const char *default_config_list_name;
 	extern const char *program_name;
 
-
 /* printing/ directory */
 	char *mode_to_text(enum parsing_type type);
 	void verbose_printing(const char *restrict flag, const char letter, int indexed_letter_value, uint32_t affected_words, const bool letter_is_present);

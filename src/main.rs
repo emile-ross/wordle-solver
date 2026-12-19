@@ -60,19 +60,3 @@ unsafe extern "C" {
     fn c_main(argc: c_int, argv: *const *const c_char) -> c_int;
     fn validate_word(command_word_string: *const c_char);
 }
-
-fn file_reading()
-{
-    let file_path = "./word_list_files/";
-    let input: String = fs::read_to_string(file_path).unwrap();
-    println!("{}", input);
-
-    let files : Vec<String> = [
-        "en_all_words.txt".to_string(),
-        "en_com_words.txt".to_string(),
-        "en_nyt_words.txt".to_string(),
-        "fr_all_words.txt".to_string(),
-        "la_all_words.txt".to_string(),
-        "la_com_words.txt".to_string()
-    ].to_vec();
-}
