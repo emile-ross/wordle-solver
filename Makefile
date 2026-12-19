@@ -36,7 +36,6 @@ OUT = -o $(BINARY_FILE)
 
 .PHONY: wordle
 wordle:
-	cargo clean
 	cargo build --release -vv
 	cp target/release/$(BINARY_FILE) .
 

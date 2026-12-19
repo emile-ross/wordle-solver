@@ -1,6 +1,8 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
+use std::env;
+use std::fs;
 
 
 fn main()
@@ -10,6 +12,7 @@ fn main()
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
         .collect();
+
 
     let mut argv: Vec<*const c_char> = arguments
         .iter()
@@ -60,4 +63,11 @@ fn check_pkg(package_name: String)
 unsafe extern "C" {
     fn c_main(argc: c_int, argv: *const *const c_char) -> c_int;
     fn validate_word(command_word_string: *const c_char);
+}
+
+fn file_reading()
+{
+    let file_path = "./word_list_files";
+    let input: String = fs::read_to_string(file_path).unwrap();
+    println!("{}", input);
 }
