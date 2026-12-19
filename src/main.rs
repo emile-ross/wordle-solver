@@ -1,9 +1,6 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
-use std::env;
-use std::fs;
-
 
 fn main()
 {
@@ -66,7 +63,7 @@ unsafe extern "C" {
 
 fn file_reading()
 {
-    let file_path = "./word_list_files";
+    let file_path = "./word_list_files/";
     let input: String = fs::read_to_string(file_path).unwrap();
     println!("{}", input);
 
