@@ -1,8 +1,9 @@
 #include "include/header.h"
 
 
-int c_main(const int argc, const char *restrict argv[])
+int c_main(const bool package_installed, const int argc, const char *restrict argv[])
 {
+	installed_package = package_installed;
 	uint32_t num_possible_answers = 0;
 	valid_expression = false;
 	bool find_match_mode = true; /* true by default

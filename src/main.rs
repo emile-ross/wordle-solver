@@ -6,7 +6,8 @@ static VERBOSE : bool = false;
 
 fn main()
 {
-    arguments_parsing(std::env::args().collect());
+    let safe_args : Vec<String> = std::env::args().collect();
+    arguments_parsing(safe_args.clone());
 
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
@@ -19,15 +20,16 @@ fn main()
 
     argv.push(std::ptr::null());
 
+    let package_installed : bool = check_pkg(safe_args.get(0).
+        expect("Expected a first argument in the command (command name)").clone());
     let argc : c_int = (arguments.len()) as c_int;
     unsafe {
-        c_main(argc, argv.as_ptr());
+        c_main(package_installed, argc, argv.as_ptr());
     }
 }
 
 fn arguments_parsing(argv: Vec<String>)
 {
-    let _package_installed : bool = check_pkg(argv.get(0).expect("Expected a first argument in the command (command name)").clone());
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
@@ -72,6 +74,6 @@ fn check_pkg(package_name: String) -> bool
 }
 
 unsafe extern "C" {
-    fn c_main(argc: c_int, argv: *const *const c_char) -> c_int;
+    fn c_main(package_installed: bool, argc: c_int, argv: *const *const c_char) -> c_int;
     fn validate_word(command_word_string: *const c_char);
 }

@@ -12,8 +12,6 @@ command_data *command_parsing(int num_args, int arg_r, const char *restrict argu
 	if (num_args < 2)
 		err(CMD_MISSING_ARGS);
 
-	installed_package = check_for_pkg(arguments[0]);
-
 	/* set the default word list as the nyt word list */
 	bool word_list_is_specified = false;
 
