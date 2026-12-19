@@ -40,6 +40,14 @@ fn arguments_parsing(argv: Vec<String>)
             }
             exit(0);
         }
+        /* add future support for multiple letters
+         * 
+         * if arg == "-x"
+        {
+            let mut first_let : char = '\0';
+            get_letter(&mut first_let, argv.get(i + 1).expect("needs 2 more arguments following the -s flag").to_string());
+        }
+        */
     }
 }
 
@@ -47,6 +55,9 @@ fn get_letter(data_ch: &mut char, argument: String)
 {
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
+    for letter in argument.chars() {
+        println!("{}", letter);
+    }
 }
 
 fn check_pkg(package_name: String)
