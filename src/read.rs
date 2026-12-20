@@ -8,14 +8,13 @@ pub enum ListLang {
     EnNytWords,
     FrAllWords,
     LaAllWords,
-    LaCommonWords
+    LaCommonWords,
+    UndefinedList
 }
 
-fn match_filename(input_enum : ListLang )
+pub fn get_filename(input_enum : ListLang)
 {
     let file_path = "./word_list_files/";
-    let input : String = fs::read_to_string(file_path).unwrap();
-    println!("{}", input);
 
     let name;
     match input_enum {
@@ -26,25 +25,28 @@ fn match_filename(input_enum : ListLang )
         ListLang::LaAllWords => name="la_all_words.txt",
         ListLang::LaCommonWords => name="la_com_words.txt",
         _=> {
-            eprintln!("Error: invalid enum passed to get_file_path()");
+            eprintln!("Error: invalid enum passed to get_filename()");
             exit(1);
         }
     };
     /* safe (rust) */
     println!("{}", name);
+
+    let input : String = fs::read_to_string(file_path).expect("Abc");
+    println!("{}", input);
 }
 
-pub fn convert_to_lang(language: &String)
+pub fn convert_to_lang(src_language: &String) -> ListLang
 {
     /* attempt to match the filename with the language */
-    println!("{}", language);
-    let ret : ListLang;
-    language.to_lowercase();
+    println!("{}", src_language);
+    let mut ret : ListLang = ListLang::UndefinedList;
+    let language : String = src_language.to_lowercase().to_string();
 
     println!("{}", language);
 
     match language.as_str() {
-        "en-all" | "en" => ret=ListLang::EnAllWords,
+        "en-all" | "en" | "all" => ret=ListLang::EnAllWords,
         "en-com" | "en-common" | "common" => ret=ListLang::EnCommonWords,
         "en-nyt" | "nyt" => ret=ListLang::EnNytWords,
         "fr-all" | "fr" => ret=ListLang::FrAllWords,
@@ -52,7 +54,7 @@ pub fn convert_to_lang(language: &String)
         "la-com" | "la-common"=> ret=ListLang::LaCommonWords,
         &_=> {
             eprintln!("Error: convert_to_lang() unknown language specifier");
-            exit(1);
         }
     }
+    return ret;
 }
