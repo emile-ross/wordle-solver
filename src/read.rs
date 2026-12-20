@@ -6,7 +6,7 @@ fn match_filename(language: String)
     /* attempt to match the filename with the language */
 }
 
-fn file_reading()
+pub fn file_reading()
 {
     let file_path = "./word_list_files/";
     let input: String = fs::read_to_string(file_path).unwrap();
@@ -20,4 +20,11 @@ fn file_reading()
         "la_all_words.txt".to_string(),
         "la_com_words.txt".to_string()
     ].to_vec();
+
+    let input : String = "hi".to_string();
+
+    match input.as_str() {
+        "hi" => println!("Hi"),
+        _ => println!("error")
+    }
 }

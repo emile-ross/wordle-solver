@@ -198,6 +198,7 @@ void err(error_codes error_code)
 
 void help_message(void)
 {
+	/* Print all flags that can be used in the program */ 
 	printf("The only valid flags are:\n\n");
 	printf(BOLD_S" -e"STYLE_END" (exclude)\n");
 	printf(BOLD_S" -x"STYLE_END" (exclude)\n");
