@@ -48,6 +48,10 @@ fn arguments_parsing(argv: Vec<String>)
             }
             exit(0);
         }
+        else if arg == "-w" || arg == "--word-list"
+        {
+            read::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
+        }
         /* add future support for multiple letters
          * 
          * if arg == "-x"
