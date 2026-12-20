@@ -7,7 +7,7 @@ static VERBOSE : bool = false;
 
 fn main()
 {
-    read::file_reading();
+    read::get_file_path();
     let safe_args : Vec<String> = std::env::args().collect();
     arguments_parsing(safe_args.clone());
 
