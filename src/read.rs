@@ -12,19 +12,14 @@ pub fn file_reading()
     let input: String = fs::read_to_string(file_path).unwrap();
     println!("{}", input);
 
-    let files : Vec<String> = [
-        "en_all_words.txt".to_string(),
-        "en_com_words.txt".to_string(),
-        "en_nyt_words.txt".to_string(),
-        "fr_all_words.txt".to_string(),
-        "la_all_words.txt".to_string(),
-        "la_com_words.txt".to_string()
-    ].to_vec();
-
     let input : String = "hi".to_string();
 
     match input.as_str() {
-        "hi" => println!("Hi"),
-        _ => println!("error")
+        ListLang=> "en_all_words.txt",
+        ListLang=> "en_com_words.txt",
+        ListLang=> "en_nyt_words.txt",
+        ListLang=> "fr_all_words.txt",
+        ListLang=> "la_all_words.txt",
+        ListLang=> "la_com_words.txt",
     }
 }

@@ -1,11 +1,13 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
+mod read;
 
 static VERBOSE : bool = false;
 
 fn main()
 {
+    read::file_reading();
     let safe_args : Vec<String> = std::env::args().collect();
     arguments_parsing(safe_args.clone());
 
