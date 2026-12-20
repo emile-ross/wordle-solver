@@ -34,8 +34,26 @@ fn match_filename(input_enum : ListLang )
     println!("{}", name);
 }
 
-fn get_file_path(language: String)
+fn convert_to_lang(language: String)
 {
     /* attempt to match the filename with the language */
     println!("{}", language);
+    let ret : ListLang;
+
+
+    language.to_lowercase();
+
+
+    match language.as_str() {
+        "en-all" | "en" => ret=ListLang::EnAllWords,
+        "en-com" | "en-common" => ret=ListLang::EnCommonWords,
+        "en_all" => ret=ListLang::EnNytWords,
+        "fr-all" | "fr" => ret=ListLang::FrAllWords,
+        "la-all" | "latin-all" | "la" | "latin"=> ret=ListLang::LaAllWords,
+        "la-com" | "la-common"=> ret=ListLang::LaCommonWords,
+        &_=> {
+            eprintln!("Error: convert_to_lang() unknown language specifier");
+            exit(1);
+        }
+    }
 }
