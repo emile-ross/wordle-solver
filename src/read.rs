@@ -11,22 +11,13 @@ pub enum ListLang {
     LaCommonWords
 }
 
-fn match_filename(language: String)
+fn match_filename(input_enum : ListLang )
 {
-    /* attempt to match the filename with the language */
-    println!("{}", language);
-}
-
-fn get_file_path(input_enum : ListLang )
-{
-    // let input : ListLang = ListLang::EnAllWords;
-
     let file_path = "./word_list_files/";
-    let input: String = fs::read_to_string(file_path).unwrap();
+    let input : String = fs::read_to_string(file_path).unwrap();
     println!("{}", input);
 
     let name;
-
     match input_enum {
         ListLang::EnAllWords => name="en_all_words.txt",
         ListLang::EnCommonWords => name="en_com_words.txt",
@@ -41,4 +32,10 @@ fn get_file_path(input_enum : ListLang )
     };
     /* safe (rust) */
     println!("{}", name);
+}
+
+fn get_file_path(language: String)
+{
+    /* attempt to match the filename with the language */
+    println!("{}", language);
 }

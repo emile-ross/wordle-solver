@@ -1,13 +1,15 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
+
+use crate::read::ListLang;
+
 mod read;
 
 static VERBOSE : bool = false;
 
 fn main()
 {
-    read::get_file_path();
     let safe_args : Vec<String> = std::env::args().collect();
     arguments_parsing(safe_args.clone());
 
