@@ -1,5 +1,13 @@
-use std::env;
 use std::fs;
+
+enum ListLang {
+    en_all_words,
+    en_common_words,
+    en_nyt_words,
+    fr_all_words,
+    la_all_words,
+    la_common_words
+}
 
 fn match_filename(language: String)
 {
@@ -12,14 +20,14 @@ pub fn file_reading()
     let input: String = fs::read_to_string(file_path).unwrap();
     println!("{}", input);
 
-    let input : String = "hi".to_string();
+    let input : ListLang = ListLang::en_all_words;
 
-    match input.as_str() {
-        ListLang=> "en_all_words.txt",
-        ListLang=> "en_com_words.txt",
-        ListLang=> "en_nyt_words.txt",
-        ListLang=> "fr_all_words.txt",
-        ListLang=> "la_all_words.txt",
-        ListLang=> "la_com_words.txt",
-    }
+    match input {
+        ListLang::en_all_words=> "en_all_words.txt",
+        ListLang::en_common_words=> "en_com_words.txt",
+        ListLang::en_nyt_words=> "en_nyt_words.txt",
+        ListLang::fr_all_words=> "fr_all_words.txt",
+        ListLang::la_all_words=> "la_all_words.txt",
+        ListLang::la_common_words=> "la_com_words.txt"
+    };
 }
