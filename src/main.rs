@@ -5,9 +5,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 mod read;
 
+#[derive(PartialEq)]
 enum ParsingMode {
     Validate,
-    Parsing
+    Solver
 }
 
 /* TODO use " 'impl Config' with a struct" see https://doc.rust-lang.org/std/keyword.impl.html */
@@ -48,6 +49,10 @@ fn arguments_parsing(argv: Vec<String>)
         } else if arg == "-v" || arg == "--validate" {
             if mode.is_none() {
                 mode = Some(ParsingMode::Validate);
+            } else {
+                eprintln!("Error: Invalid mode");
+                eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
+                eprintln!("These modes cannot be combined");
             }
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
@@ -72,7 +77,11 @@ fn arguments_parsing(argv: Vec<String>)
         else if arg == "-s" || arg == "-x" || 
             arg == "-a" || arg == "-i" {
             if mode.is_none() {
-                mode = Some(ParsingMode::Validate);
+                mode = Some(ParsingMode::Solver);
+            } else if mode != Some(ParsingMode::Solver) {
+                eprintln!("Error: Invalid mode");
+                eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
+                eprintln!("These modes cannot be combined");
             }
         }
     }
