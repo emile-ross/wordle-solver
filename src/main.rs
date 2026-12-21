@@ -6,7 +6,7 @@ use crate::read::ListLang;
 
 mod read;
 
-static VERBOSE : bool = false;
+static mut verbose : bool = false;
 
 fn main()
 {
@@ -52,14 +52,11 @@ fn arguments_parsing(argv: Vec<String>)
         {
             read::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
         }
-        /* add future support for multiple letters
-         * 
-         * if arg == "-x"
+        else if arg == "--verbose" || arg == "--debug"
         {
-            let mut first_let : char = '\0';
-            get_letter(&mut first_let, argv.get(i + 1).expect("needs 2 more arguments following the -s flag").to_string());
+            verbose = true;
         }
-        */
+        
     }
 }
 
@@ -75,7 +72,7 @@ fn _get_letter(data_ch: &mut char, argument: String)
 fn check_pkg(package_name: String) -> bool
 {
     let is_installed: bool = which::which(package_name).is_ok();
-    if VERBOSE {
+    if verbose {
         println!("Package is installed: {}", is_installed);
     }
     return is_installed;
