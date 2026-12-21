@@ -12,9 +12,9 @@ pub enum ListLang {
     UndefinedList
 }
 
-pub fn _get_filename(input_enum : ListLang)
+pub fn get_filename(input_enum : ListLang)
 {
-    let file_path = "./lists/";
+    let directory = "./lists/";
 
     let name;
     match input_enum {
@@ -31,7 +31,7 @@ pub fn _get_filename(input_enum : ListLang)
     };
     /* safe (rust) */
     println!("{}", name);
-
+    let file_path : String = format!("{directory}/{name}");
     let input : String = fs::read_to_string(file_path).expect("Abc");
     println!("{}", input);
 }
@@ -42,8 +42,6 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
     println!("{}", src_language);
     let mut ret : ListLang = ListLang::UndefinedList;
     let language : String = src_language.to_lowercase().to_string();
-
-    println!("{}", language);
 
     match language.as_str() {
         "en-all" | "en" | "all" => ret=ListLang::EnAllWords,

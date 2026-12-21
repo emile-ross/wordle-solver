@@ -1,6 +1,6 @@
 [package]
 name = "wordle-solver"
-version = "1.4.53"
+version = "1.4.72"
 build = "build.rs"
 edition = "2024"
 

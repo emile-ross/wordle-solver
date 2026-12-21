@@ -5,6 +5,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 mod read;
 
+enum ParsingMode {
+    Unknown,
+    Validate,
+    Parsing
+}
+
 /* TODO use " 'impl Config' with a struct" see https://doc.rust-lang.org/std/keyword.impl.html */
 static VERBOSE: AtomicBool = AtomicBool::new(false);
 
@@ -50,13 +56,13 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "-w" || arg == "--word-list"
         {
-            read::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
+            let ret : read::ListLang = read::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
+            read::get_filename(ret);
         }
         else if arg == "--verbose" || arg == "--debug"
         {
             VERBOSE.store(true, Ordering::Relaxed);
         }
-        
     }
 }
 
