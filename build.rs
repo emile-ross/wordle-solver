@@ -6,7 +6,7 @@ fn main()
     let file_paths = vec![
         "src/command_parsing.c",
         "src/config.c",
-        "src/errors.c",
+        "src/c_errors.c",
         "src/file_reading.c",
         "src/globals.c",
         "src/main.c",
