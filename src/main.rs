@@ -6,7 +6,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 mod read;
 
 enum ParsingMode {
-    Unknown,
     Validate,
     Parsing
 }
@@ -40,12 +39,16 @@ fn main()
 
 fn arguments_parsing(argv: Vec<String>)
 {
+    let mut mode : Option<ParsingMode> = None;
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
             println!("version {}", env!("CARGO_PKG_VERSION"));
             exit(0);
         } else if arg == "-v" || arg == "--validate" {
+            if mode.is_none() {
+                mode = Some(ParsingMode::Validate);
+            }
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
             let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
@@ -61,7 +64,16 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "--verbose" || arg == "--debug"
         {
+            if mode.is_none() {
+                mode = Some(ParsingMode::Validate);
+            }
             VERBOSE.store(true, Ordering::Relaxed);
+        }
+        else if arg == "-s" || arg == "-x" || 
+            arg == "-a" || arg == "-i" {
+            if mode.is_none() {
+                mode = Some(ParsingMode::Validate);
+            }
         }
     }
 }
