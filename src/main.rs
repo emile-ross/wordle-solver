@@ -1,12 +1,15 @@
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
+use std::sync::atomic::{AtomicBool, Ordering};
+
 
 use crate::read::ListLang;
 
 mod read;
 
-static mut verbose : bool = false;
+/* TODO use " 'impl Config' with a struct" see https://doc.rust-lang.org/std/keyword.impl.html */
+static VERBOSE: AtomicBool = AtomicBool::new(false);
 
 fn main()
 {
@@ -54,7 +57,7 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "--verbose" || arg == "--debug"
         {
-            verbose = true;
+            VERBOSE.store(true, Ordering::Relaxed);
         }
         
     }
@@ -72,7 +75,7 @@ fn _get_letter(data_ch: &mut char, argument: String)
 fn check_pkg(package_name: String) -> bool
 {
     let is_installed: bool = which::which(package_name).is_ok();
-    if verbose {
+    if VERBOSE.load(Ordering::Relaxed) {
         println!("Package is installed: {}", is_installed);
     }
     return is_installed;
