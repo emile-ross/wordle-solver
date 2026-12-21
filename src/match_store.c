@@ -72,8 +72,9 @@ struct data_for_parsing *convert_to_struct(size_t *pentries, const bool list_spe
 				}
 				else 
 				{
-					/* can be improved */
-					invalid_flag(argc, arg_i, argv);
+					/* argc is always unsigned 
+					 * same goes for arg_i (index) */
+					invalid_flag((unsigned)argc, (unsigned)arg_i, argv);
 				}
 			}
 			state = EXPECT_LETTER;

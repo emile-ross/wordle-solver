@@ -12,7 +12,7 @@ pub enum ListLang {
     UndefinedList
 }
 
-pub fn get_filename(input_enum : ListLang)
+pub fn _get_filename(input_enum : ListLang)
 {
     let file_path = "./word_list_files/";
 

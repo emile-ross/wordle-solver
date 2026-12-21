@@ -3,9 +3,6 @@ use std::os::raw::{c_char, c_int};
 use std::process::exit;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-
-use crate::read::ListLang;
-
 mod read;
 
 /* TODO use " 'impl Config' with a struct" see https://doc.rust-lang.org/std/keyword.impl.html */

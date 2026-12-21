@@ -212,7 +212,7 @@ void help_message(void)
 	printf(STYLE_END);
 }
 
-void invalid_flag(int total_args_index, const uint32_t flag_index, const char *restrict flag[])
+void invalid_flag(uint32_t total_args_index, const uint32_t flag_index, const char *restrict flag[])
 {
 	total_args_index--;
 	/* determine the amount of arguments to print around the value */
@@ -222,9 +222,9 @@ void invalid_flag(int total_args_index, const uint32_t flag_index, const char *r
 
 	if (num_surround > 0)
 	{
-		uint32_t lower_bound = flag_index < (unsigned)num_surround ? 0 : (unsigned)(flag_index - num_surround);
+		uint32_t lower_bound = flag_index < (unsigned)num_surround ? 0 : (unsigned)flag_index - (unsigned)num_surround;
 
-		int upper_bound = flag_index + num_surround;
+		uint32_t upper_bound = flag_index + (unsigned)num_surround;
 		if (upper_bound > total_args_index)
 		{
 			upper_bound = total_args_index;
@@ -237,7 +237,7 @@ void invalid_flag(int total_args_index, const uint32_t flag_index, const char *r
 			printf("%s ", flag[i]);
 
 		printf(ANSI_RED"%s "STYLE_END BOLD_S, flag[flag_index]);
-		for (int i = flag_index + 1; i < upper_bound; i++)
+		for (uint32_t i = (unsigned)flag_index + 1; i < upper_bound; i++)
 		{
 			/* print arguments one at a time */
 			printf("%s ", flag[i]);
@@ -254,7 +254,7 @@ void invalid_flag(int total_args_index, const uint32_t flag_index, const char *r
 		exit(EXIT_FAILURE);
 	}
 	
-	if (valid_expression && total_args_index - flag_index >= 0)
+	if (valid_expression)
 	{
 		/* this means that we need to append a message at the end of the program */
 		append_flag_ignore_msg = true;

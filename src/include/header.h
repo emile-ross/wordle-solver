@@ -23,7 +23,7 @@
 /* errors and error codes 
  * errors.c */
 	void err(error_codes error_code);
-	void invalid_flag(int total_args_index, const uint32_t flag_index, const char *restrict flag[]);
+	void invalid_flag(uint32_t total_args_index, const uint32_t flag_index, const char *restrict flag[]);
 	void help_message(void);
 
 /* memory/buffers.c */
