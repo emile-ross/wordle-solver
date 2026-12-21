@@ -50,9 +50,7 @@ fn arguments_parsing(argv: Vec<String>)
             if mode.is_none() {
                 mode = Some(ParsingMode::Validate);
             } else {
-                eprintln!("Error: Invalid mode");
-                eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
-                eprintln!("These modes cannot be combined");
+                duplicate_modes();
             }
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
@@ -69,9 +67,6 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "--verbose" || arg == "--debug"
         {
-            if mode.is_none() {
-                mode = Some(ParsingMode::Validate);
-            }
             VERBOSE.store(true, Ordering::Relaxed);
         }
         else if arg == "-s" || arg == "-x" || 
@@ -79,11 +74,16 @@ fn arguments_parsing(argv: Vec<String>)
             if mode.is_none() {
                 mode = Some(ParsingMode::Solver);
             } else if mode != Some(ParsingMode::Solver) {
+                duplicate_modes();
                 eprintln!("Error: Invalid mode");
                 eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
-                eprintln!("These modes cannot be combined");
             }
         }
+    }
+    if mode.is_none() {
+        eprintln!("Unknown parsing mode");
+        list_modes();
+        exit(1);
     }
 }
 
@@ -104,6 +104,17 @@ fn check_pkg(package_name: String) -> bool
     }
     return is_installed;
 }
+
+fn duplicate_modes() {
+    eprintln!("Error: invalid mode order");
+    eprintln!("Two modes cannot be combined");
+    list_modes();
+}
+
+fn list_modes() {
+    eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
+}
+
 
 unsafe extern "C" {
     fn c_main(package_installed: bool, argc: c_int, argv: *const *const c_char) -> c_int;
