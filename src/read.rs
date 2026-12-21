@@ -14,7 +14,7 @@ pub enum ListLang {
 
 pub fn _get_filename(input_enum : ListLang)
 {
-    let file_path = "./word_list_files/";
+    let file_path = "./lists/";
 
     let name;
     match input_enum {

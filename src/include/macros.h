@@ -45,5 +45,5 @@
 
 /* used for defining the path to the word lists whenever the program is installed (from the AUR) */
 #define LIST_SHARE_PATH	"/usr/share/wordle-solver/word_list_files"
-#define path_to_lists	"word_list_files"
+#define path_to_lists	"./lists"
 
