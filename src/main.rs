@@ -4,6 +4,7 @@ use std::process::exit;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 mod read;
+mod errors;
 
 #[derive(PartialEq)]
 enum ParsingMode {
@@ -50,7 +51,7 @@ fn arguments_parsing(argv: Vec<String>)
             if mode.is_none() {
                 mode = Some(ParsingMode::Validate);
             } else {
-                duplicate_modes();
+                errors::duplicate_modes();
             }
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
@@ -74,7 +75,7 @@ fn arguments_parsing(argv: Vec<String>)
             if mode.is_none() {
                 mode = Some(ParsingMode::Solver);
             } else if mode != Some(ParsingMode::Solver) {
-                duplicate_modes();
+                errors::duplicate_modes();
                 eprintln!("Error: Invalid mode");
                 eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
             }
@@ -82,7 +83,7 @@ fn arguments_parsing(argv: Vec<String>)
     }
     if mode.is_none() {
         eprintln!("Unknown parsing mode");
-        list_modes();
+        errors::list_modes();
         exit(1);
     }
 }
@@ -103,16 +104,6 @@ fn check_pkg(package_name: String) -> bool
         println!("Package is installed: {}", is_installed);
     }
     return is_installed;
-}
-
-fn duplicate_modes() {
-    eprintln!("Error: invalid mode order");
-    eprintln!("Two modes cannot be combined");
-    list_modes();
-}
-
-fn list_modes() {
-    eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
 }
 
 
