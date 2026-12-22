@@ -19,16 +19,16 @@ void validate_word(char *command_word_string)
 		exit(EXIT_FAILURE);
 	}
 
-	for (int i = en_nyt; i != custom_list; i++)
+	for (uint32_t i = en_nyt; i != custom_list; i++)
 	{
 		int o = 0;
 		uint32_t num_words = 0;
 		char (*ptr)[INDEX_LETTERS_WORD] = list_match((ALL_WORD_LISTS)i, &num_words, true);
 	
-		int lb = 0;
-		int ub = (int)num_words - 1;
+		uint32_t lb = 0;
+		uint32_t ub = num_words - 1;
 
-		int mid = middle(0, (int)num_words - 1);
+		uint32_t mid = middle(0, (int)num_words - 1);
 		int ret = strcmp(command_word_string, ptr[mid]);
 
 		if (ret == 0)
