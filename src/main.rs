@@ -59,7 +59,7 @@ fn arguments_parsing(argv: Vec<String>)
 
 
             // let word_count : u64 = 1000;
-            let list : read::word_list = read::read_words(&file_path);
+            let list : read::word_list = read::read_words("words.txt");
             read::print_results(list);
             
 

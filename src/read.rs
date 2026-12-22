@@ -1,7 +1,7 @@
 use std::fs;
 use std::process::exit;
 
-type word_list = Vec<[u8; 5]>;
+pub type word_list = Vec<[u8; 5]>;
 
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub enum ListLang {
@@ -66,13 +66,16 @@ pub fn vec_to_string(word : [u8; 5]) -> String
     return std::str::from_utf8(&word).unwrap().to_owned();
 }
 
-pub fn read_words(filename: &str) -> Vec<[u8; 5]>
+pub fn read_words(filename: &str) -> word_list
 {
-    let array : Vec<[u8; 5]> = std::fs::read_to_string(filename)
+    let array : word_list = std::fs::read_to_string(filename)
         .expect("Failed to read file")
         .lines()
         .filter(|line| line.len() == 5)
-        .map(|line| line.as_bytes().try_into().unwrap())
+        .map(|line| 
+            line.as_bytes()
+            .try_into()
+            .unwrap_or_else(|_| panic!("Invalid word: '{}'", line)))
         .collect();
 
     return array;
