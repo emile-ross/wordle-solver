@@ -64,7 +64,7 @@ void set_length(ALL_WORD_LISTS word_list_type, uint32_t *(number_of_words), char
 
 /* validate.c */
 	void validate_word(char *command_word_string);
-	int middle(int64_t lb, int64_t ub);
+	uint64_t middle(int64_t lb, int64_t ub);
 
 /* global variables defined in globals.c */
 	extern int ARGS_BEFORE_CUR_FLAG;

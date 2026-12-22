@@ -16,7 +16,7 @@ PRINTING := $(addprefix src/printing/, $(printing_filenames))
 PRINTING_FP := $(addsuffix .c, $(PRINTING))
 
 # found at /src/*.c
-src_filenames := command_parsing config errors file_reading globals main parsing validate match_store
+src_filenames := command_parsing config c_errors file_reading globals main parsing validate match_store
 
 # memory management
 # found at /src/memory/*

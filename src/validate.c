@@ -28,7 +28,7 @@ void validate_word(char *command_word_string)
 		uint32_t lb = 0;
 		uint32_t ub = num_words - 1;
 
-		uint32_t mid = middle(0, (int)num_words - 1);
+		uint32_t mid = (uint32_t)middle(0, (int)num_words - 1);
 		int ret = strcmp(command_word_string, ptr[mid]);
 
 		if (ret == 0)
@@ -40,9 +40,9 @@ void validate_word(char *command_word_string)
 		{
 			while (lb <= ub && o < 1024)
 			{
-				mid = middle(lb, ub);
+				mid = (uint32_t)middle(lb, ub);
 
-				if ((mid >= (int)num_words) || (mid < 0))
+				if (mid >= num_words)
 				{
 					fprintf(stderr, "Invalid index to word (out of bounds)\n");
 					fprintf(stderr, "lower bound: %d\nupper bound: %d\nindex: %d\n", lb, ub, mid);
@@ -107,7 +107,7 @@ void validate_word(char *command_word_string)
 	}
 }
 
-int middle(int64_t lb, int64_t ub)
+uint64_t middle(int64_t lb, int64_t ub)
 {
 	if (ub > INT32MAX)
 	{
@@ -117,12 +117,12 @@ int middle(int64_t lb, int64_t ub)
 	int64_t dif = ub - lb;
 	if (dif == 0)
 	{
-		return (int)lb;
+		return (unsigned)lb;
 	}
 	else if (dif < 0)
 	{
 		fprintf(stderr, "Invalid bounds, lower bound \"%ld\" lb is greater than upper bound \"%ld\"\n", lb, ub);
 		exit(EXIT_FAILURE);
 	}
-	return (int)(lb + (dif / 2));
+	return (unsigned)(lb + (dif / 2));
 }
