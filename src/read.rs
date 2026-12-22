@@ -41,6 +41,7 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
 {
     /* attempt to match the filename with the language */
     println!("{src_language}");
+
     let mut ret : ListLang = ListLang::UndefinedList;
     let language : String = src_language.to_lowercase().to_string();
 
@@ -58,6 +59,11 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
     return ret;
 }
 
+pub fn vec_to_string(word : [u8; 5]) -> String
+{
+    return std::str::from_utf8(&word).unwrap().to_owned();
+}
+
 pub fn read_words(filename: &str) -> Vec<[u8; 5]>
 {
     let array : Vec<[u8; 5]> = std::fs::read_to_string(filename)
@@ -66,6 +72,7 @@ pub fn read_words(filename: &str) -> Vec<[u8; 5]>
         .filter(|line| line.len() == 5)
         .map(|line| line.as_bytes().try_into().unwrap())
         .collect();
+
     return array;
 }
 
@@ -73,8 +80,13 @@ pub fn print_raw_list(file_path : String)
 {
     let word_list : Vec<[u8; 5]> = read_words(&file_path);
 
-    for word in word_list
+    for (i, word) in word_list.iter().enumerate()
     {
-        println!("word: {}", vec_to_string(word));
+        if i % 5 == 0
+        {
+            print!("\n");
+        }
+
+        print!("{}", vec_to_string(*word));
     }
 }
