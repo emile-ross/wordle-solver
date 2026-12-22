@@ -75,7 +75,7 @@ pub fn read_words(filename: &str) -> word_list
         .map(|line| 
             line.as_bytes()
             .try_into()
-            .unwrap_or_else(|_| panic!("Invalid word: '{}'", line))
+            .unwrap_or_else(|_| panic!("Invalid word: '{}'", line)))
         .collect();
 
     return array;
