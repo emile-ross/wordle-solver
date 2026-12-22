@@ -82,6 +82,7 @@ fn arguments_parsing(argv: Vec<String>)
             }
         }
     }
+
     if mode.is_none() {
         eprintln!("Unknown parsing mode");
         errors::list_modes();
@@ -106,7 +107,6 @@ fn check_pkg(package_name: String) -> bool
     }
     return is_installed;
 }
-
 
 unsafe extern "C" {
     fn c_main(package_installed: bool, argc: c_int, argv: *const *const c_char) -> c_int;

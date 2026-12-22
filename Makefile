@@ -24,7 +24,6 @@ mem_filenames := buffers checks
 MEMORY := $(addprefix src/memory/, $(mem_filenames))
 MEMORY_FP := $(addsuffix .c, $(MEMORY))
 
-
 # files under src/ (directly no recursive)
 FILES := $(addprefix src/, $(src_filenames))
 SRC_FP := $(addsuffix .c, $(FILES)) 
@@ -45,12 +44,6 @@ all_flags_cmd = $(CC) $(OUT) $(ALL_FLAGS)
 all: base-e
 base:
 	$(all_flags_cmd) $(ALL_FP)  -Werror -g
-
-android: wordle
-	cp -f $(BINARY_FILE) ~
-	chmod u+x ~/$(BINARY_FILE)
-	@echo "The \"$(BINARY_FILE)\" file was copied to your home directory"
-	@echo "execute it with ~/$(BINARY_FILE)"
 
 clean:
 	rm $(BINARY_FILE) *.o
