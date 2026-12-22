@@ -66,9 +66,9 @@ pub fn vec_to_string(word : [u8; 5]) -> String
     return std::str::from_utf8(&word).unwrap().to_owned();
 }
 
-pub fn read_words(filename: &str) -> word_list
+pub fn read_words(filename: &str) -> WordList 
 {
-    let array : word_list = std::fs::read_to_string(filename)
+    let array : WordList = std::fs::read_to_string(filename)
         .expect("Failed to read file")
         .lines()
         .filter(|line| line.len() == 5)
@@ -81,7 +81,7 @@ pub fn read_words(filename: &str) -> word_list
     return array;
 }
 
-pub fn print_results(list : WordList) {
+pub fn print_results(list : WordList, word_count : usize) {
 
     /* TODO: add displayed_max */
     let max_display_items : usize = 100;
@@ -98,19 +98,18 @@ pub fn print_results(list : WordList) {
             break;
         }
 
-
-
         /* TODO implement element cap */
         print!("{} ", vec_to_string(*word));
-        /*
-        if i > total_count {
+
+        if i > word_count {
             eprintln!("The total count is lower than the number of words in the word list");
         }
-        */
-
     }
 
     if display_got_capped {
         println!("The words got capped at {max_display_items}");
+        todo!("This message hasn't yet been implemented");
+        /* TODO implement flag for disabling the element limit */
+        // println!("Set the value higher or disable display cap using the {} flag", "[TODO]");
     }
 }
