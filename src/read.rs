@@ -1,7 +1,7 @@
 use std::fs;
 use std::process::exit;
 
-pub type word_list = Vec<[u8; 5]>;
+pub type WordList = Vec<[u8; 5]>;
 
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub enum ListLang {
@@ -81,15 +81,24 @@ pub fn read_words(filename: &str) -> word_list
     return array;
 }
 
-pub fn print_results(list : word_list) {
+pub fn print_results(list : WordList) {
 
-    let mut displayed_count : u64 = 0;
+    /* TODO: add displayed_max */
+    let max_display_items : usize = 100;
+    let mut display_got_capped : bool = false;
     /* get total count as parameter */
 
     for (i, word) in list.iter().enumerate() {
         if i % 5 == 0 {
             print!("\n");
         }
+
+        if i > max_display_items {
+            display_got_capped = true;
+            break;
+        }
+
+
 
         /* TODO implement element cap */
         print!("{} ", vec_to_string(*word));
@@ -99,5 +108,9 @@ pub fn print_results(list : word_list) {
         }
         */
 
+    }
+
+    if display_got_capped {
+        println!("The words got capped at {max_display_items}");
     }
 }
