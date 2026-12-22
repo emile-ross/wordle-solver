@@ -56,6 +56,9 @@ fn arguments_parsing(argv: Vec<String>)
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
             let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
+
+            read::print_raw_list("words.txt".to_owned());
+
             unsafe {
                 validate_word(c_word.as_ptr());
             }
