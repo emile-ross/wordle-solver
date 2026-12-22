@@ -30,8 +30,9 @@ pub fn get_filename(input_enum : ListLang)
         }
     };
     /* safe (rust) */
-    println!("{}", name);
     let file_path : String = format!("{directory}/{name}");
+    println!("file path: {file_path}");
+
     let input : String = fs::read_to_string(file_path).expect("Abc");
     println!("{}", input);
 }
@@ -67,4 +68,9 @@ pub fn read_words(filename: &str) -> Vec<[u8; 5]>
         .map(|line| line.as_bytes().try_into().unwrap())
         .collect();
     return array;
+}
+
+pub fn vec_to_string(word : [u8; 5]) -> String
+{
+    return std::str::from_utf8(&word).unwrap().to_owned();
 }
