@@ -56,3 +56,15 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
     }
     return ret;
 }
+
+
+pub fn read_words(filename: &str) -> Vec<[u8; 5]>
+{
+    let array : Vec<[u8; 5]> = std::fs::read_to_string(filename)
+        .expect("Failed to read file")
+        .lines()
+        .filter(|line| line.len() == 5)
+        .map(|line| line.as_bytes().try_into().unwrap())
+        .collect();
+    return array;
+}

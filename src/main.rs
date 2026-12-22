@@ -76,8 +76,6 @@ fn arguments_parsing(argv: Vec<String>)
                 mode = Some(ParsingMode::Solver);
             } else if mode != Some(ParsingMode::Solver) {
                 errors::duplicate_modes();
-                eprintln!("Error: Invalid mode");
-                eprintln!("Choose between parsing mode (search with criterias) or validate mode (check if a word exists)");
             }
         }
     }
