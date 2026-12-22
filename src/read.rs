@@ -58,8 +58,12 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
     return ret;
 }
 
+pub fn vec_to_string(word : [u8; 5]) -> String
+{
+    return std::str::from_utf8(&word).unwrap().to_owned();
+}
 
-pub fn _read_words(filename: &str) -> Vec<[u8; 5]>
+pub fn read_words(filename: &str) -> Vec<[u8; 5]>
 {
     let array : Vec<[u8; 5]> = std::fs::read_to_string(filename)
         .expect("Failed to read file")
@@ -70,7 +74,12 @@ pub fn _read_words(filename: &str) -> Vec<[u8; 5]>
     return array;
 }
 
-pub fn _vec_to_string(word : [u8; 5]) -> String
+pub fn print_raw_list(file_path : String)
 {
-    return std::str::from_utf8(&word).unwrap().to_owned();
+    let word_list : Vec<[u8; 5]> = read_words(&file_path);
+
+    for word in word_list
+    {
+        println!("word: {}", vec_to_string(word));
+    }
 }
