@@ -40,7 +40,7 @@ pub fn get_filename(input_enum : ListLang)
 pub fn convert_to_lang(src_language: &String) -> ListLang
 {
     /* attempt to match the filename with the language */
-    println!("{}", src_language);
+    println!("{src_language}");
     let mut ret : ListLang = ListLang::UndefinedList;
     let language : String = src_language.to_lowercase().to_string();
 
@@ -57,7 +57,6 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
     }
     return ret;
 }
-
 
 pub fn _read_words(filename: &str) -> Vec<[u8; 5]>
 {
