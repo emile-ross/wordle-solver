@@ -57,7 +57,11 @@ fn arguments_parsing(argv: Vec<String>)
             let up_word = word.to_uppercase();  /* make the word uppercase */
             let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
 
-            read::print_raw_list("words.txt".to_owned());
+
+            // let word_count : u64 = 1000;
+            let list : read::word_list = read::read_words(&file_path);
+            read::print_results(list);
+            
 
             unsafe {
                 validate_word(c_word.as_ptr());

@@ -1,6 +1,8 @@
 use std::fs;
 use std::process::exit;
 
+type word_list = Vec<[u8; 5]>;
+
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub enum ListLang {
     EnAllWords,
@@ -76,21 +78,23 @@ pub fn read_words(filename: &str) -> Vec<[u8; 5]>
     return array;
 }
 
-pub fn print_raw_list(file_path : String) {
-    let word_list : Vec<[u8; 5]> = read_words(&file_path);
+pub fn print_results(list : word_list) {
 
     let mut displayed_count : u64 = 0;
     /* get total count as parameter */
 
-    for (i, word) in word_list.iter().enumerate() {
+    for (i, word) in list.iter().enumerate() {
         if i % 5 == 0 {
             print!("\n");
         }
 
+        /* TODO implement element cap */
         print!("{} ", vec_to_string(*word));
+        /*
         if i > total_count {
             eprintln!("The total count is lower than the number of words in the word list");
         }
+        */
 
     }
 }
