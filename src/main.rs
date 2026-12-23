@@ -51,7 +51,9 @@ fn arguments_parsing(argv: Vec<String>)
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
-            println!("version {}", env!("CARGO_PKG_VERSION"));
+            println!("wordle-solver version: {}", env!("CARGO_PKG_VERSION"));
+            println!("By Emile Ross");
+            println!("source code: https://github.com/emile-ross/wordle-solver");
             exit(0);
         } else if arg == "-v" || arg == "--validate" {
             if mode.is_none() {
@@ -96,7 +98,11 @@ fn arguments_parsing(argv: Vec<String>)
 
         let (list, count)  = read::read_words("words.txt");
         
-        let c_word = CString::new(word_search.expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
+        let c_word = CString::new(word_search.as_ref().expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
+
+        /* count is needed for binary search */
+        validate::safe_validate(validate::word_to_vec(word_search.expect("Undefined word to search")), list);
+
         unsafe {
             validate_word(c_word.as_ptr());
         }
