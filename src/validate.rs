@@ -1,3 +1,5 @@
+use crate::read;
+
 fn safe_validate(word_lookup : String)
 {
     /* TODO: 
@@ -9,7 +11,16 @@ fn safe_validate(word_lookup : String)
      */
 }
 
+pub fn word_to_vec(word: String) -> [u8; 5]
+{
+    word.as_bytes()
+        .try_into()
+        .expect("The word doesn't contain 5 letters")
+}
+
 pub fn vec_to_word(word : [u8; 5]) -> String
 {
-    return std::str::from_utf8(&word).unwrap().to_owned();
+    return std::str::from_utf8(&word)
+        .unwrap()
+        .to_owned();
 }
