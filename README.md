@@ -123,30 +123,35 @@ Make sure your word list is sorted in alphabetical order before using it
 
 ### all words
 
-The ``all_words`` list includes a list of [all english words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/all_words.c) including some that may be valid only in certain parts of the world.  
+The ``all_words`` list includes a list of [all english words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/en_all_words.txt) including some that may be valid only in certain parts of the world.  
 The ``-w all`` flag specifies the ``all_words`` list.  
 
 ### common words
-The ``common_words`` list is a list of the most [common 5 letter words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/common_words.c).  It is shorter than the ``all_words`` list while being longer than the ``myt_words`` list.  
+The ``common_words`` list is a list of the most [common 5 letter words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/en_com_words.txt).  It is shorter than the ``all_words`` list while being longer than the ``nyt_words`` list.  
 The ``-w common`` flag specifies the ``common_words`` list.  
 
 ### New York Times words
 
-The ``nyt_words`` list is a list of all possible [New York Times answers](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/nyt_words.c).  
+The ``nyt_words`` list is a list of all possible [New York Times answers](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/en_nyt_words.txt).  
 This the default word list the program will use whenever you don't specify a word list.  
 The ``-w nyt`` flag specifies the ``nyt_words`` list.  
 
 ### all french words
 
-The ``fr_all_words`` list is a list of [all 5 letter french words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/src/word-lists/fr_all_words.c).  The ``-w fr`` flag specifies the french word list.  
+The ``fr_all_words`` list is a list of [all 5 letter french words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/fr_all_words.txt).  The ``-w fr`` flag specifies the french word list.  
 
 ### all latin words
 
-This list is composed of all latin words
+This list is composed of [all 5 letter latin words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/la_all_words.txt).
+
+The ``-w la`` or ``-w latin`` flags specify the latin word list
+
 
 ### common latin words
 
-This word list is composed of common latin words
+This list is composed of [common 5 letter latin words](https://raw.githubusercontent.com/emile-ross/wordle-solver/refs/heads/main/lists/la_com_words.txt).
+
+The ``-w la-com`` or ``-w latin-common`` flags specify the latin word list
 
 # contributors
 

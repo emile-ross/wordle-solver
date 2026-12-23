@@ -35,7 +35,7 @@ pub fn get_filename(input_enum : ListLang)
     let file_path : String = format!("{directory}/{name}");
     println!("file path: {file_path}");
 
-    let input : String = fs::read_to_string(file_path).expect("Abc");
+    let input : String = fs::read_to_string(file_path).expect("Failed to read file \'{file_path}\'");
     println!("{}", input);
 }
 
@@ -52,8 +52,8 @@ pub fn convert_to_lang(src_language: &String) -> ListLang
         "en-com" | "en-common" | "common" => ret=ListLang::EnCommonWords,
         "en-nyt" | "nyt" => ret=ListLang::EnNytWords,
         "fr-all" | "fr" => ret=ListLang::FrAllWords,
-        "la-all" | "latin-all" | "la" | "latin"=> ret=ListLang::LaAllWords,
-        "la-com" | "la-common"=> ret=ListLang::LaCommonWords,
+        "la-all" | "latin-all" | "la" | "latin" => ret=ListLang::LaAllWords,
+        "la-com" | "la-common" | "latin-common" => ret=ListLang::LaCommonWords,
         &_=> {
             eprintln!("Error: convert_to_lang() unknown language specifier");
         }
