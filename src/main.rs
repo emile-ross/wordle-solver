@@ -4,6 +4,7 @@ use std::process::exit;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 mod read;
+mod lists;
 mod errors;
 mod validate;
 
@@ -35,6 +36,9 @@ fn main()
     let package_installed : bool = check_pkg(safe_args.get(0).
         expect("Expected a first argument in the command (command name)").clone());
     let argc : c_int = (arguments.len()) as c_int;
+
+    /* execute C code after everything in rust is done
+     * (some sort of fallback I guess */
     unsafe {
         c_main(package_installed, argc, argv.as_ptr());
     }
@@ -90,9 +94,7 @@ fn arguments_parsing(argv: Vec<String>)
     {
         println!("Entering validating part");
 
-        // let word_count : u64 = 1000;
         let (list, count)  = read::read_words("words.txt");
-        print_results(list, count);
         
         let c_word = CString::new(word_search.expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
         unsafe {
@@ -118,40 +120,6 @@ fn check_pkg(package_name: String) -> bool
         println!("Package is installed: {is_installed}");
     }
     return is_installed;
-}
-
-pub fn print_results(list : read::WordList, word_count : usize) {
-
-    /* TODO: add displayed_max */
-    let max_display_items : usize = 100;
-    let mut display_got_capped : bool = false;
-    /* get total count as parameter */
-
-    for (i, word) in list.iter().enumerate() {
-        if i % 5 == 0 {
-            print!("\n");
-        }
-
-        if i > max_display_items {
-            display_got_capped = true;
-            break;
-        }
-
-        /* TODO implement element cap */
-        print!("{} ", validate::vec_to_word(*word));
-
-        if i > word_count {
-            eprintln!("The total count is lower than the number of words in the word list");
-        }
-    }
-
-    println!();
-    if display_got_capped {
-        println!("The words got capped at {max_display_items}");
-        todo!("This message hasn't yet been implemented");
-        /* TODO implement flag for disabling the element limit */
-        // println!("Set the value higher or disable display cap using the {} flag", "[TODO]");
-    }
 }
 
 unsafe extern "C" {

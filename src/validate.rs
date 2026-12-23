@@ -1,6 +1,6 @@
 use crate::read;
 
-fn safe_validate(word_lookup : String)
+pub fn safe_validate(word_lookup : String, list : read::WordList)
 {
     /* TODO: 
      * read line by line 
