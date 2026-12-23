@@ -5,6 +5,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 mod read;
 mod errors;
+mod validate;
 
 #[derive(PartialEq)]
 enum ParsingMode {
@@ -79,10 +80,6 @@ fn arguments_parsing(argv: Vec<String>)
         }
     }
 
-
-
-
-
     if mode.is_none() {
         eprintln!("Unknown parsing mode");
         errors::list_modes();
@@ -95,7 +92,7 @@ fn arguments_parsing(argv: Vec<String>)
 
         // let word_count : u64 = 1000;
         let (list, count)  = read::read_words("words.txt");
-        read::print_results(list, count);
+        print_results(list, count);
         
         let c_word = CString::new(word_search.expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
         unsafe {
@@ -123,7 +120,42 @@ fn check_pkg(package_name: String) -> bool
     return is_installed;
 }
 
+pub fn print_results(list : read::WordList, word_count : usize) {
+
+    /* TODO: add displayed_max */
+    let max_display_items : usize = 100;
+    let mut display_got_capped : bool = false;
+    /* get total count as parameter */
+
+    for (i, word) in list.iter().enumerate() {
+        if i % 5 == 0 {
+            print!("\n");
+        }
+
+        if i > max_display_items {
+            display_got_capped = true;
+            break;
+        }
+
+        /* TODO implement element cap */
+        print!("{} ", validate::vec_to_word(*word));
+
+        if i > word_count {
+            eprintln!("The total count is lower than the number of words in the word list");
+        }
+    }
+
+    println!();
+    if display_got_capped {
+        println!("The words got capped at {max_display_items}");
+        todo!("This message hasn't yet been implemented");
+        /* TODO implement flag for disabling the element limit */
+        // println!("Set the value higher or disable display cap using the {} flag", "[TODO]");
+    }
+}
+
 unsafe extern "C" {
     fn c_main(package_installed: bool, argc: c_int, argv: *const *const c_char) -> c_int;
     fn validate_word(command_word_string: *const c_char);
 }
+

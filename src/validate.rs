@@ -8,3 +8,8 @@ fn safe_validate(word_lookup : String)
      * continue parsing
      */
 }
+
+pub fn vec_to_word(word : [u8; 5]) -> String
+{
+    return std::str::from_utf8(&word).unwrap().to_owned();
+}
