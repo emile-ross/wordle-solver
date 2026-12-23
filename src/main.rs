@@ -52,6 +52,7 @@ fn arguments_parsing(argv: Vec<String>)
                 mode = Some(ParsingMode::Validate);
             } else {
                 errors::duplicate_modes();
+                exit(1);
             }
             let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
             let up_word = word.to_uppercase();  /* make the word uppercase */
@@ -59,10 +60,9 @@ fn arguments_parsing(argv: Vec<String>)
 
 
             // let word_count : u64 = 1000;
-            let list : read::WordList = read::read_words("words.txt");
-            read::print_results(list);
+            let (list, count)  = read::read_words("words.txt");
+            read::print_results(list, count);
             
-
             unsafe {
                 validate_word(c_word.as_ptr());
             }

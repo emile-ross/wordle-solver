@@ -107,6 +107,7 @@ pub fn print_results(list : WordList, word_count : usize) {
         }
     }
 
+    println!();
     if display_got_capped {
         println!("The words got capped at {max_display_items}");
         todo!("This message hasn't yet been implemented");
