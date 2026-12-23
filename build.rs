@@ -12,7 +12,7 @@ fn main()
         "src/main.c",
         "src/match_store.c",
         "src/parsing.c",
-        "src/validate.c",
+        "src/c_validate.c",
         "src/libs/compare.c",
         "src/libs/ctype.c",
         "src/lists/list_matching.c",
