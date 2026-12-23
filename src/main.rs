@@ -41,6 +41,7 @@ fn main()
 
 fn arguments_parsing(argv: Vec<String>)
 {
+    let word_search : String;
     let mut mode : Option<ParsingMode> = None;
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
@@ -54,19 +55,11 @@ fn arguments_parsing(argv: Vec<String>)
                 errors::duplicate_modes();
                 exit(1);
             }
-            let word = argv.get(i + 1).expect("Error: missing argument following -v flag");
-            let up_word = word.to_uppercase();  /* make the word uppercase */
-            let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
 
 
-            // let word_count : u64 = 1000;
-            let (list, count)  = read::read_words("words.txt");
-            read::print_results(list, count);
-            
-            unsafe {
-                validate_word(c_word.as_ptr());
-            }
-            exit(0);
+            word_search = argv.get(i + 1)
+                .expect("Error: missing argument following -v flag")
+                .to_owned();
         }
         else if arg == "-w" || arg == "--word-list"
         {
@@ -91,6 +84,23 @@ fn arguments_parsing(argv: Vec<String>)
         eprintln!("Unknown parsing mode");
         errors::list_modes();
         exit(1);
+    }
+
+    if mode == Validate
+    {
+        println!("Entering validating part");
+        let up_word = word.to_uppercase();  /* make the word uppercase */
+        let c_word = CString::new(up_word.as_str()).expect("failed to convert argument to CString type");
+
+
+        // let word_count : u64 = 1000;
+        let (list, count)  = read::read_words("words.txt");
+        read::print_results(list, count);
+        
+        unsafe {
+            validate_word(c_word.as_ptr());
+        }
+        exit(0);
     }
 }
 
