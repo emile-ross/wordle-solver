@@ -8,8 +8,7 @@ pub enum Lang {
     EnNytWords,
     FrAllWords,
     LaAllWords,
-    LaCommonWords,
-    UndefinedList
+    LaCommonWords
 }
 
 pub fn _print_results(list : read::WordList, word_count : usize) {
@@ -50,7 +49,6 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
     /* attempt to match the filename with the language */
     println!("{src_language}");
 
-    let mut ret : Option<Lang> = None;
     let language : String = src_language.to_lowercase().to_string();
 
     match language.as_str() {
@@ -60,11 +58,8 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
         "fr-all" | "fr" => Some(Lang::FrAllWords),
         "la-all" | "latin-all" | "la" | "latin" => Some(Lang::LaAllWords),
         "la-com" | "la-common" | "latin-common" => Some(Lang::LaCommonWords),
-        &_ => {
-            eprintln!("Failed to convert specifier");
-        }
+        _ => None,
     }
-    return ret;
 }
 
 pub fn lang_to_string(lang : Lang) -> &'static str
