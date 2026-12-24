@@ -47,14 +47,11 @@ fn arguments_parsing(argv: Vec<String>) {
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
 
+    let mut file_path : Option<String> = None;
+
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
-        if arg == "--version" {
-            println!("wordle-solver version: {}", env!("CARGO_PKG_VERSION"));
-            println!("By Emile Ross");
-            println!("source code: https://github.com/emile-ross/wordle-solver");
-            exit(0);
-        } else if arg == "-v" || arg == "--validate" {
+        if arg == "-v" || arg == "--validate" {
             if mode.is_none() {
                 mode = Some(ParsingMode::Validate);
             } else {
@@ -65,18 +62,30 @@ fn arguments_parsing(argv: Vec<String>) {
                 .expect("Error: missing argument following -v flag")
                 .to_uppercase()
                 .to_owned());
+
         } else if arg == "-w" || arg == "--word-list" {
-            let ret : lists::Lang = lists::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
-            println!("{}", read::get_filename(ret));
+            let ret : lists::Lang = lists::convert_to_lang(argv.get(i + 1)
+                .expect("Error: missing next argument (expected word list specifier)"));
+            file_path = Some(read::get_filename(ret));
+
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);
+
         } else if arg == "-s" || arg == "-x" || 
             arg == "-a" || arg == "-i" {
+
             if mode.is_none() {
                 mode = Some(ParsingMode::Solver);
+
             } else if mode != Some(ParsingMode::Solver) {
                 errors::duplicate_modes();
             }
+        }
+        else if arg == "--version" {
+            println!("wordle-solver version: {}", env!("CARGO_PKG_VERSION"));
+            println!("By Emile Ross");
+            println!("source code: https://github.com/emile-ross/wordle-solver");
+            exit(0);
         }
     }
 
@@ -90,7 +99,15 @@ fn arguments_parsing(argv: Vec<String>) {
     {
         println!("Entering validating part");
 
-        let (list, _count)  = read::read_words("words.txt");
+        let (list, _count);
+
+
+        if file_path.is_some() {
+            (list, _count) = read::read_words(&file_path.unwrap());
+        } else {
+            (list, _count) = read::read_words("./lists/en_nyt_words.txt");
+        }
+
         
         let c_word = CString::new(word_search.as_ref().expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
 
