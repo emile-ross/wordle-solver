@@ -110,10 +110,6 @@ fn arguments_parsing(argv: Vec<String>) {
         } else {
             (list, _count) = read::read_words("./lists/en_nyt_words.txt");
         }
-
-        
-        let c_word = CString::new(word_search.as_ref().expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
-
         /* count is needed for binary search */
         let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.expect("Undefined word to search")), list);
 
@@ -124,6 +120,8 @@ fn arguments_parsing(argv: Vec<String>) {
             println!("Word was not found in {list_name}");
         }
 
+        let c_word = CString::new(word_search.as_ref()
+            .expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
         unsafe {
             validate_word(c_word.as_ptr());
         }
