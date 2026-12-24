@@ -64,8 +64,11 @@ fn arguments_parsing(argv: Vec<String>) {
                 .to_owned());
 
         } else if arg == "-w" || arg == "--word-list" {
-            let ret : lists::Lang = lists::convert_to_lang(argv.get(i + 1)
-                .expect("Error: missing next argument (expected word list specifier)"));
+            let list_specifier = argv.get(i + 1)
+                .expect("Error: missing next argument (expected word list specifier)");
+            let ret : lists::Lang = lists::convert_to_lang(list_specifier)
+                .expect("Unknown word list specifier");
+
             file_path = Some(read::get_filename(ret));
 
         } else if arg == "--verbose" || arg == "--debug" {
