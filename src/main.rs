@@ -69,7 +69,7 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "-w" || arg == "--word-list"
         {
-            let ret : read::ListLang = lists::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
+            let ret : lists::Lang = lists::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
             read::get_filename(ret);
         }
         else if arg == "--verbose" || arg == "--debug"

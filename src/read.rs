@@ -3,20 +3,20 @@ use std::process::exit;
 
 pub type WordList = Vec<[u8; 5]>;
 
-use crate::list;
+use crate::lists;
 
-pub fn get_filename(input_enum : Lang)
+pub fn get_filename(input_enum : lists::Lang)
 {
     let directory = "./lists/";
 
     let name;
     match input_enum {
-        list::Lang::EnAllWords => name="en_all_words.txt",
-        list::Lang::EnCommonWords => name="en_com_words.txt",
-        list::Lang::EnNytWords => name="en_nyt_words.txt",
-        list::Lang::FrAllWords => name="fr_all_words.txt",
-        list::Lang::LaAllWords => name="la_all_words.txt",
-        list::Lang::LaCommonWords => name="la_com_words.txt",
+        lists::Lang::EnAllWords => name="en_all_words.txt",
+        lists::Lang::EnCommonWords => name="en_com_words.txt",
+        lists::Lang::EnNytWords => name="en_nyt_words.txt",
+        lists::Lang::FrAllWords => name="fr_all_words.txt",
+        lists::Lang::LaAllWords => name="la_all_words.txt",
+        lists::Lang::LaCommonWords => name="la_com_words.txt",
         _=> {
             eprintln!("Error: invalid enum passed to get_filename()");
             exit(1);
