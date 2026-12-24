@@ -12,8 +12,7 @@ pub enum Lang {
     UndefinedList
 }
 
-pub fn print_results(list : read::WordList, word_count : usize) {
-
+pub fn _print_results(list : read::WordList, word_count : usize) {
     /* TODO: add displayed_max */
     let max_display_items : usize = 100;
     let mut display_got_capped : bool = false;

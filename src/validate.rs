@@ -1,7 +1,6 @@
 use crate::read;
 
-pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool
-{
+pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
     /* TODO: 
      * binary search
      * return if it doesn't 
@@ -11,8 +10,7 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool
     /* this is very slow O(1) 
      * binary search would square root that */
     for word in list {
-        if word == word_lookup 
-        {
+        if word == word_lookup {
             println!("Matched");
             return true;
         }
@@ -27,8 +25,7 @@ pub fn word_to_vec(word: String) -> [u8; 5]
         .expect("The word doesn't contain 5 letters")
 }
 
-pub fn vec_to_word(word : [u8; 5]) -> String
-{
+pub fn vec_to_word(word : [u8; 5]) -> String {
     std::str::from_utf8(&word)
         .unwrap()
         .to_owned()

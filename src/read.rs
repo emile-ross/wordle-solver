@@ -1,11 +1,10 @@
-use std::fs;
 use std::process::exit;
 
 pub type WordList = Vec<[u8; 5]>;
 
 use crate::lists;
 
-pub fn get_filename(input_enum : lists::Lang)
+pub fn get_filename(input_enum : lists::Lang) -> String
 {
     let directory = "./lists/";
 
@@ -26,8 +25,7 @@ pub fn get_filename(input_enum : lists::Lang)
     let file_path : String = format!("{directory}/{name}");
     println!("file path: {file_path}");
 
-    let input : String = fs::read_to_string(file_path).expect("Failed to read file \'{file_path}\'");
-    println!("{}", input);
+    file_path
 }
 
 pub fn read_words(filename: &str) -> (WordList, usize) {
