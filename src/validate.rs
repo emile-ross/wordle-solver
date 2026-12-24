@@ -1,6 +1,6 @@
 use crate::read;
 
-pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList)
+pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool
 {
     /* TODO: 
      * binary search
@@ -14,9 +14,10 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList)
         if word == word_lookup 
         {
             println!("Matched");
+            return true;
         }
     }
-
+    false
 }
 
 pub fn word_to_vec(word: String) -> [u8; 5]

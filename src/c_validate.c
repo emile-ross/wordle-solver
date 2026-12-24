@@ -30,8 +30,7 @@ void validate_word(char *command_word_string)
 
 		uint32_t mid = (uint32_t)middle(0, (int)num_words - 1);
 		int ret = strcmp(command_word_string, ptr[mid]);
-
-		if (ret == 0)
+		if (!ret)
 		{
 			word_list_matches[i] = true;
 			word_matches = true;

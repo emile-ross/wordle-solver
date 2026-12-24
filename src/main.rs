@@ -69,7 +69,7 @@ fn arguments_parsing(argv: Vec<String>)
         }
         else if arg == "-w" || arg == "--word-list"
         {
-            let ret : read::ListLang = read::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
+            let ret : read::ListLang = lists::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
             read::get_filename(ret);
         }
         else if arg == "--verbose" || arg == "--debug"
@@ -96,7 +96,7 @@ fn arguments_parsing(argv: Vec<String>)
     {
         println!("Entering validating part");
 
-        let (list, count)  = read::read_words("words.txt");
+        let (list, _count)  = read::read_words("words.txt");
         
         let c_word = CString::new(word_search.as_ref().expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
 
