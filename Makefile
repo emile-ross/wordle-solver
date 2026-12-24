@@ -46,5 +46,5 @@ base:
 	$(all_flags_cmd) $(ALL_FP)  -Werror -g
 
 clean:
-	rm $(BINARY_FILE) *.o
 	cargo clean
+	rm $(BINARY_FILE)

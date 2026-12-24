@@ -3,16 +3,6 @@ use std::process::exit;
 
 pub type WordList = Vec<[u8; 5]>;
 
-#[derive(Copy, Clone, PartialEq, Eq)]
-pub enum ListLang {
-    EnAllWords,
-    EnCommonWords,
-    EnNytWords,
-    FrAllWords,
-    LaAllWords,
-    LaCommonWords,
-    UndefinedList
-}
 
 pub fn get_filename(input_enum : ListLang)
 {
@@ -20,12 +10,12 @@ pub fn get_filename(input_enum : ListLang)
 
     let name;
     match input_enum {
-        ListLang::EnAllWords => name="en_all_words.txt",
-        ListLang::EnCommonWords => name="en_com_words.txt",
-        ListLang::EnNytWords => name="en_nyt_words.txt",
-        ListLang::FrAllWords => name="fr_all_words.txt",
-        ListLang::LaAllWords => name="la_all_words.txt",
-        ListLang::LaCommonWords => name="la_com_words.txt",
+        List::ListLang::EnAllWords => name="en_all_words.txt",
+        List::ListLang::EnCommonWords => name="en_com_words.txt",
+        List::ListLang::EnNytWords => name="en_nyt_words.txt",
+        List::ListLang::FrAllWords => name="fr_all_words.txt",
+        List::ListLang::LaAllWords => name="la_all_words.txt",
+        List::ListLang::LaCommonWords => name="la_com_words.txt",
         _=> {
             eprintln!("Error: invalid enum passed to get_filename()");
             exit(1);
@@ -37,28 +27,6 @@ pub fn get_filename(input_enum : ListLang)
 
     let input : String = fs::read_to_string(file_path).expect("Failed to read file \'{file_path}\'");
     println!("{}", input);
-}
-
-pub fn convert_to_lang(src_language: &String) -> ListLang
-{
-    /* attempt to match the filename with the language */
-    println!("{src_language}");
-
-    let mut ret : ListLang = ListLang::UndefinedList;
-    let language : String = src_language.to_lowercase().to_string();
-
-    match language.as_str() {
-        "en-all" | "en" | "all" => ret=ListLang::EnAllWords,
-        "en-com" | "en-common" | "common" => ret=ListLang::EnCommonWords,
-        "en-nyt" | "nyt" => ret=ListLang::EnNytWords,
-        "fr-all" | "fr" => ret=ListLang::FrAllWords,
-        "la-all" | "latin-all" | "la" | "latin" => ret=ListLang::LaAllWords,
-        "la-com" | "la-common" | "latin-common" => ret=ListLang::LaCommonWords,
-        &_=> {
-            eprintln!("Error: convert_to_lang() unknown language specifier");
-        }
-    }
-    return ret;
 }
 
 pub fn read_words(filename: &str) -> (WordList, usize) {
