@@ -6,7 +6,7 @@ use crate::lists;
 
 pub fn get_filename(input_enum : lists::Lang) -> String
 {
-    let directory = "./lists/";
+    let directory = "./lists";
 
     let name;
     match input_enum {
@@ -40,8 +40,5 @@ pub fn read_words(filename: &str) -> (WordList, usize) {
         })
         .collect();
 
-    let count = array.len();
-
-    return (array, count);
+    return (array.clone(), array.len());
 }
-

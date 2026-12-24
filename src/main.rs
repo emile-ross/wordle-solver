@@ -17,8 +17,7 @@ enum ParsingMode {
 /* TODO use " 'impl Config' with a struct" see https://doc.rust-lang.org/std/keyword.impl.html */
 static VERBOSE: AtomicBool = AtomicBool::new(false);
 
-fn main()
-{
+fn main() {
     let safe_args : Vec<String> = std::env::args().collect();
     arguments_parsing(safe_args.clone());
 
@@ -44,10 +43,10 @@ fn main()
     }
 }
 
-fn arguments_parsing(argv: Vec<String>)
-{
+fn arguments_parsing(argv: Vec<String>) {
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
+
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
         if arg == "--version" {
@@ -66,17 +65,12 @@ fn arguments_parsing(argv: Vec<String>)
                 .expect("Error: missing argument following -v flag")
                 .to_uppercase()
                 .to_owned());
-        }
-        else if arg == "-w" || arg == "--word-list"
-        {
+        } else if arg == "-w" || arg == "--word-list" {
             let ret : lists::Lang = lists::convert_to_lang(argv.get(i + 1).expect("Error: missing next argument (expected word list specifier)"));
-            read::get_filename(ret);
-        }
-        else if arg == "--verbose" || arg == "--debug"
-        {
+            println!("{}", read::get_filename(ret));
+        } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);
-        }
-        else if arg == "-s" || arg == "-x" || 
+        } else if arg == "-s" || arg == "-x" || 
             arg == "-a" || arg == "-i" {
             if mode.is_none() {
                 mode = Some(ParsingMode::Solver);
@@ -110,8 +104,7 @@ fn arguments_parsing(argv: Vec<String>)
     }
 }
 
-fn _get_letter(data_ch: &mut char, argument: String)
-{
+fn _get_letter(data_ch: &mut char, argument: String) {
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
     for letter in argument.chars() {
@@ -119,8 +112,7 @@ fn _get_letter(data_ch: &mut char, argument: String)
     }
 }
 
-fn check_pkg(package_name: String) -> bool
-{
+fn check_pkg(package_name: String) -> bool {
     let is_installed: bool = which::which(package_name).is_ok();
     if VERBOSE.load(Ordering::Relaxed) {
         println!("Package is installed: {is_installed}");
