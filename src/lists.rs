@@ -46,21 +46,21 @@ pub fn print_results(list : read::WordList, word_count : usize) {
     }
 }
 
-pub fn convert_to_lang(src_language: &String) -> read::ListLang
+pub fn convert_to_lang(src_language: &String) -> Lang
 {
     /* attempt to match the filename with the language */
     println!("{src_language}");
 
-    let mut ret : read::ListLang = read::ListLang::UndefinedList;
+    let mut ret : Lang = Lang::UndefinedList;
     let language : String = src_language.to_lowercase().to_string();
 
     match language.as_str() {
-        "en-all" | "en" | "all" => ret=ListLang::EnAllWords,
-        "en-com" | "en-common" | "common" => ret=ListLang::EnCommonWords,
-        "en-nyt" | "nyt" => ret=read::ListLang::EnNytWords,
-        "fr-all" | "fr" => ret=read::ListLang::FrAllWords,
-        "la-all" | "latin-all" | "la" | "latin" => ret=read::ListLang::LaAllWords,
-        "la-com" | "la-common" | "latin-common" => ret=read::ListLang::LaCommonWords,
+        "en-all" | "en" | "all" => ret=Lang::EnAllWords,
+        "en-com" | "en-common" | "common" => ret=Lang::EnCommonWords,
+        "en-nyt" | "nyt" => ret=Lang::EnNytWords,
+        "fr-all" | "fr" => ret=Lang::FrAllWords,
+        "la-all" | "latin-all" | "la" | "latin" => ret=Lang::LaAllWords,
+        "la-com" | "la-common" | "latin-common" => ret=Lang::LaCommonWords,
         &_=> {
             eprintln!("Error: convert_to_lang() unknown language specifier");
         }
