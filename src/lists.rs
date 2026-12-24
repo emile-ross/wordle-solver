@@ -67,3 +67,19 @@ pub fn convert_to_lang(src_language: &String) -> Lang
     return ret;
 }
 
+pub fn lang_to_string(lang : Lang) -> &'static str
+{
+    let ret : str;
+    match language.as_str() {
+        Lang::EnAllWords => ret="all english words",
+        Lang::EnCommonWords => ret="common english words",
+        Lang::EnNytWords => ret="valid new york times wordle words",
+        Lang::FrAllWords => ret="all french words",
+        Lang::LaAllWords => ret="all latin words",
+        Lang::LaCommonWords => ret="common latin words",
+        => {
+            ret = "a custom word list";
+        }
+    }
+    &ret
+}

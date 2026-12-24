@@ -112,7 +112,13 @@ fn arguments_parsing(argv: Vec<String>) {
         let c_word = CString::new(word_search.as_ref().expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
 
         /* count is needed for binary search */
-        validate::safe_validate(validate::word_to_vec(word_search.expect("Undefined word to search")), list);
+        let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.expect("Undefined word to search")), list);
+
+        if word_found {
+            println!("Found in {}", list_name)
+        } else {
+            println!("{}");
+        }
 
         unsafe {
             validate_word(c_word.as_ptr());
