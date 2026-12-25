@@ -18,7 +18,7 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
     false
 }
 
-pub fn word_to_vec(word: String) -> [u8; 5]
+pub fn word_to_vec(word: &String) -> [u8; 5]
 {
     word.as_bytes()
         .try_into()
@@ -31,10 +31,11 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
         .to_owned()
 }
 
-pub fn all_word_validate(word_lookup : [u8, 5], list : read::WordList) -> bool {
+pub fn all_word_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
 
     /* for loop on all lists 
      * and call safe_validate each time */
 
 
+    return false;
 }

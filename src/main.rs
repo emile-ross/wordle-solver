@@ -111,7 +111,7 @@ fn arguments_parsing(argv: Vec<String>) {
             (list, _count) = read::read_words("./lists/en_nyt_words.txt");
         }
         /* count is needed for binary search */
-        let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.expect("Undefined word to search")), list);
+        let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
 
         let list_name = lists::lang_to_string(lists::Lang::EnAllWords);
         if word_found {
