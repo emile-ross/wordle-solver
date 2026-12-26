@@ -81,13 +81,13 @@ impl Lang {
         let directory = "./lists";
     
         let name;
-        match input_enum {
-            lists::Lang::EnAllWords => name="en_all_words.txt",
-            lists::Lang::EnCommonWords => name="en_com_words.txt",
-            lists::Lang::EnNytWords => name="en_nyt_words.txt",
-            lists::Lang::FrAllWords => name="fr_all_words.txt",
-            lists::Lang::LaAllWords => name="la_all_words.txt",
-            lists::Lang::LaCommonWords => name="la_com_words.txt",
+        match self {
+            Lang::EnAllWords => name="en_all_words.txt",
+            Lang::EnCommonWords => name="en_com_words.txt",
+            Lang::EnNytWords => name="en_nyt_words.txt",
+            Lang::FrAllWords => name="fr_all_words.txt",
+            Lang::LaAllWords => name="la_all_words.txt",
+            Lang::LaCommonWords => name="la_com_words.txt",
             _=> {
                 eprintln!("Error: invalid enum passed to get_filename()");
                 name="unknown";

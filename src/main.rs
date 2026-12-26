@@ -69,7 +69,7 @@ fn arguments_parsing(argv: Vec<String>) {
             let ret : lists::Lang = lists::convert_to_lang(list_specifier)
                 .expect("Unknown word list specifier");
 
-            file_path = Some(read::get_filename(ret));
+            file_path = Some(ret.get_filename());
 
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);
