@@ -47,7 +47,7 @@ fn arguments_parsing(argv: Vec<String>) {
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
 
-    let mut file_path : Option<&'static str> = None;
+    let mut file_path : Option<String> = None;
 
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
@@ -69,7 +69,8 @@ fn arguments_parsing(argv: Vec<String>) {
             let ret : lists::Lang = lists::convert_to_lang(list_specifier)
                 .expect("Unknown word list specifier");
 
-            file_path = Some(ret.get_filename());
+            
+            file_path = Some(lists::get_filepath(ret.get_filename()));
             /* TODO add function checking if installed */
 
         } else if arg == "--verbose" || arg == "--debug" {
@@ -84,8 +85,7 @@ fn arguments_parsing(argv: Vec<String>) {
             } else if mode != Some(ParsingMode::Solver) {
                 errors::duplicate_modes();
             }
-        }
-        else if arg == "--version" {
+        } else if arg == "--version" {
             println!("wordle-solver version: {}", env!("CARGO_PKG_VERSION"));
             println!("By Emile Ross");
             println!("source code: https://github.com/emile-ross/wordle-solver");
@@ -102,9 +102,7 @@ fn arguments_parsing(argv: Vec<String>) {
     if mode == Some(ParsingMode::Validate)
     {
         println!("Entering validating part");
-
         let (list, _count);
-
 
         if file_path.is_some() {
             (list, _count) = read::read_words(&file_path.unwrap());

@@ -4,8 +4,7 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
     /* TODO: 
      * binary search
      * return if it doesn't 
-     * continue parsing
-     */
+     * continue parsing */
 
     /* this is very slow O(1) 
      * binary search would square root that */
