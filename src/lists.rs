@@ -77,7 +77,7 @@ pub fn lang_to_string(lang : Lang) -> &'static str
 
 
 impl Lang { 
-    pub fn get_filename(&self) -> String {
+    pub fn get_filename(&self) -> &'static str {
         let directory = "./lists";
     
         let name;
@@ -94,10 +94,7 @@ impl Lang {
             }
         };
         /* safe (rust) */
-        let file_path : String = format!("{directory}/{name}");
-        println!("file path: {file_path}");
-    
-        file_path
+        format!("{directory}/{name}")
     }
 }
 

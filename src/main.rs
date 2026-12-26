@@ -47,7 +47,7 @@ fn arguments_parsing(argv: Vec<String>) {
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
 
-    let mut file_path : Option<String> = None;
+    let mut file_path : Option<&'static str> = None;
 
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
@@ -70,6 +70,7 @@ fn arguments_parsing(argv: Vec<String>) {
                 .expect("Unknown word list specifier");
 
             file_path = Some(ret.get_filename());
+            /* TODO add function checking if installed */
 
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);
