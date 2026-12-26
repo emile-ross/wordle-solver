@@ -47,8 +47,6 @@ pub fn _print_results(list : read::WordList, word_count : usize) {
 pub fn convert_to_lang(src_language: &String) -> Option<Lang>
 {
     /* attempt to match the filename with the language */
-    println!("{src_language}");
-
     let language : String = src_language.to_lowercase().to_string();
 
     match language.as_str() {
@@ -56,6 +54,7 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
         "en-com" | "en-common" | "common" => Some(Lang::EnCommonWords),
         "en-nyt" | "nyt" => Some(Lang::EnNytWords),
         "fr-all" | "fr" => Some(Lang::FrAllWords),
+
         "la-all" | "latin-all" | "la" | "latin" => Some(Lang::LaAllWords),
         "la-com" | "la-common" | "latin-common" => Some(Lang::LaCommonWords),
         _ => None,
@@ -99,5 +98,15 @@ impl Lang {
         name
     }
 
+}
+
+pub fn get_list_vec() -> Vec<Lang>{
+    vec![
+        Lang::EnAllWords,
+        Lang::EnCommonWords,
+        Lang::EnNytWords,
+        Lang::FrAllWords,
+        Lang::LaAllWords,
+        Lang::LaCommonWords]
 }
 

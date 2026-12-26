@@ -262,7 +262,10 @@ void invalid_flag(uint32_t total_args_index, const uint32_t flag_index, const ch
 		const char *ignored_flags_template = BOLD_S"Ignored flags: "ANSI_RED"%s"STYLE_END;
 		
 		size_t ignored_flags_size = 1 + (size_t)snprintf(NULL, 0, ignored_flags_template, flag[flag_index]);
-		char *flags_ignored_msg = smalloc(ignored_flags_size);
+		char *flags_ignored_msg = malloc(ignored_flags_size);
+		if (!flags_ignored_msg)
+			perror("Malloc failed\n");
+			exit(1);
 
 		int ret = snprintf(flags_ignored_msg, ignored_flags_size, ignored_flags_template, flag[flag_index]);
 		check_buf(ret, (int)ignored_flags_size, (void*)flags_ignored_msg);	/* check buffer for possible truncation  */
