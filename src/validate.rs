@@ -32,12 +32,19 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
 }
 
 pub fn all_word_validate(word_lookup : [u8; 5]) {
-
     /* for loop on all lists 
      * and call safe_validate each time */
     let all_lists = lists::get_list_vec();
+
     for slist in all_lists {
         println!("{}", read::get_filepath(slist.get_filename()));
+        let (list, count) = read::read_words(&read::get_filepath(slist.get_filename()));
+        let found = safe_validate(word_lookup, list);
+        if found {
+            println!("found");
+        } else {
+            println!("not found");
+        }
         println!("{}", lists::lang_to_string(slist));
     }
 }
