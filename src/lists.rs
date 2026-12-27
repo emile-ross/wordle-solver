@@ -74,11 +74,6 @@ pub fn lang_to_string(lang : Lang) -> &'static str
     }
 }
 
-pub fn get_filepath(name : &'static str) -> String {
-    let directory = "./lists";
-    format!("{directory}/{name}")
-}
-
 impl Lang { 
     pub fn get_filename(&self) -> &'static str {
         let name;

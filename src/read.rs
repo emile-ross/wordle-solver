@@ -17,3 +17,10 @@ pub fn read_words(filename: &str) -> (WordList, usize) {
 
     return (array.clone(), array.len());
 }
+
+pub fn get_filepath(name : &'static str) -> String {
+    /* TODO add function checking if installed */
+    let directory = "./lists";
+    format!("{directory}/{name}")
+}
+

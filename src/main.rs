@@ -70,8 +70,7 @@ fn arguments_parsing(argv: Vec<String>) {
                 .expect("Unknown word list specifier");
 
             
-            file_path = Some(lists::get_filepath(ret.get_filename()));
-            /* TODO add function checking if installed */
+            file_path = Some(read::get_filepath(ret.get_filename()));
 
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);

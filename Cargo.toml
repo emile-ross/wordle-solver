@@ -1,5 +1,6 @@
 [package]
 name = "wordle-solver"
+authors = ["emile-ross <emileross@tutanota.de>"]
 version = "1.5.45"
 build = "build.rs"
 edition = "2024"
