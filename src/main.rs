@@ -108,7 +108,7 @@ fn arguments_parsing(argv: Vec<String>) {
             /* count is needed for binary search */
             let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
 
-            let list_name = lists::lang_to_string(lists::Lang::EnAllWords);
+            let list_name = lists::Lang::EnAllWords.lang_to_string();
             if word_found {
                 println!("Found in {list_name}")
             } else {

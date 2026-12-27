@@ -1,6 +1,7 @@
 use crate::read;
 use crate::validate;
 
+
 #[derive(Copy, Clone, PartialEq, Eq)]
 pub enum Lang {
     EnAllWords,
@@ -61,20 +62,9 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
     }
 }
 
-pub fn lang_to_string(lang : Lang) -> &'static str
-{
-    match lang {
-        Lang::EnAllWords => "all english words",
-        Lang::EnCommonWords => "common english words",
-        Lang::EnNytWords => "valid new york times wordle words",
-        Lang::FrAllWords => "all french words",
-        Lang::LaAllWords => "all latin words",
-        Lang::LaCommonWords => "common latin words",
-        _ => "a custom word list"
-    }
-}
 
 impl Lang { 
+
     pub fn get_filename(&self) -> &'static str {
         let name;
         match self {
@@ -93,6 +83,18 @@ impl Lang {
         name
     }
 
+    pub fn lang_to_string(&self) -> &'static str
+    {
+        match self {
+            Lang::EnAllWords => "all english words",
+            Lang::EnCommonWords => "common english words",
+            Lang::EnNytWords => "valid new york times wordle words",
+            Lang::FrAllWords => "all french words",
+            Lang::LaAllWords => "all latin words",
+            Lang::LaCommonWords => "common latin words",
+            _ => "a custom word list"
+        }
+    }
 }
 
 pub fn get_list_vec() -> Vec<Lang>{
