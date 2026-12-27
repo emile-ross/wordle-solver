@@ -1,4 +1,5 @@
 use crate::read;
+use crate::lists;
 
 pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
     /* TODO: 
@@ -34,7 +35,11 @@ pub fn all_word_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
 
     /* for loop on all lists 
      * and call safe_validate each time */
-
+    let all_lists = get_list_vec();
+    for slist in all_lists {
+        println!("{}", lists::lang_to_string(slist));
+    }
 
     return false;
 }
+

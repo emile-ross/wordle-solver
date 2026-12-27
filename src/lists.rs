@@ -109,4 +109,3 @@ pub fn get_list_vec() -> Vec<Lang>{
         Lang::LaAllWords,
         Lang::LaCommonWords]
 }
-
