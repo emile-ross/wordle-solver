@@ -11,7 +11,6 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
      * binary search would square root that */
     for word in list {
         if word == word_lookup {
-            println!("Matched");
             return true;
         }
     }
@@ -37,15 +36,20 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
     let all_lists = lists::get_list_vec();
 
     for slist in all_lists {
-        println!("{}", read::get_filepath(slist.get_filename()));
-        let (list, count) = read::read_words(&read::get_filepath(slist.get_filename()));
+        let (list, _count) = read::read_words(&read::get_filepath(slist.get_filename()));
         let found = safe_validate(word_lookup, list);
-        if found {
-            println!("found");
-        } else {
-            println!("not found");
-        }
-        println!("{}", lists::lang_to_string(slist));
+        display_found(found, slist);
+    }
+}
+
+fn display_found(found : bool, list : lists::Lang)
+{
+    let list_name = list.lang_to_string();
+
+    if found {
+        println!("Found in : {list_name}");
+    } else {
+        println!("Not found in : {list_name}");
     }
 }
 
