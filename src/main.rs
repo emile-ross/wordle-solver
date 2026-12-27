@@ -106,17 +106,17 @@ fn arguments_parsing(argv: Vec<String>) {
 
         if file_path.is_some() {
             (list, _count) = read::read_words(&file_path.unwrap());
-        } else {
-            (list, _count) = read::read_words("./lists/en_nyt_words.txt");
-        }
-        /* count is needed for binary search */
-        let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
+            /* count is needed for binary search */
+            let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
 
-        let list_name = lists::lang_to_string(lists::Lang::EnAllWords);
-        if word_found {
-            println!("Found in {list_name}")
+            let list_name = lists::lang_to_string(lists::Lang::EnAllWords);
+            if word_found {
+                println!("Found in {list_name}")
+            } else {
+                println!("Word was not found in {list_name}");
+            }
         } else {
-            println!("Word was not found in {list_name}");
+            validate::all_word_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")));
         }
 
         let c_word = CString::new(word_search.as_ref()

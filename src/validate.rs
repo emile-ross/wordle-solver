@@ -31,15 +31,14 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
         .to_owned()
 }
 
-pub fn all_word_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
+pub fn all_word_validate(word_lookup : [u8; 5]){
 
     /* for loop on all lists 
      * and call safe_validate each time */
-    let all_lists = get_list_vec();
+    let all_lists = lists::get_list_vec();
     for slist in all_lists {
+        println!("{}", lists::get_filepath(slist.get_filename()));
         println!("{}", lists::lang_to_string(slist));
     }
-
-    return false;
 }
 
