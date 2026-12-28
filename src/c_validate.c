@@ -1,5 +1,6 @@
 #include "include/header.h"
 
+/* unused */
 void validate_word(char *command_word_string)
 {
 	bool word_matches = false;

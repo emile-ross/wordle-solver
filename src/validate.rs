@@ -45,11 +45,10 @@ pub fn all_word_validate(word_lookup : [u8; 5]) -> Vec<bool> {
         found.push(safe_validate(word_lookup, list));
     }
 
-    display_found(found.as_ref(), all_lists);
     found
 }
 
-fn display_found(found : &Vec<bool>, language : Vec<lists::Lang>) {
+pub fn display_found(found : &Vec<bool>, language : Vec<lists::Lang>) {
     for i in 0..language.len() {
         let list_name = language[i].lang_to_string();
         if found[i] {

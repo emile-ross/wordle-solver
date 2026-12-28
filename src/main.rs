@@ -43,7 +43,6 @@ fn main() {
 }
 
 fn arguments_parsing(argv: Vec<String>) {
-
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
     let mut file_type_specified : Option<lists::Lang> = None;
@@ -117,15 +116,13 @@ fn arguments_parsing(argv: Vec<String>) {
                 println!("Word was not found in {list_name}");
             }
         } else {
+            let lists_to_parse;
             let ret = validate::all_word_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")));
+            found = Some(ret);
         }
-
-        let c_word = CString::new(word_search.as_ref()
-            .expect("Uninitialised word_search String (logical error)").as_str()).expect("failed to convert argument to CString type");
-        unsafe {
-            validate_word(c_word.as_ptr());
+        if found.is_some() {
+            validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);
         }
-        exit(0);
     }
 }
 
@@ -147,5 +144,4 @@ fn check_pkg(package_name: String) -> bool {
 
 unsafe extern "C" {
     fn c_main(package_installed: bool, argc: c_int, argv: *const *const c_char) -> c_int;
-    fn validate_word(command_word_string: *const c_char);
 }
