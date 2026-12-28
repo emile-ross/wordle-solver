@@ -116,9 +116,13 @@ fn arguments_parsing(argv: Vec<String>) {
                 println!("Word was not found in {list_name}");
             }
         } else {
-            let lists_to_parse;
-            let ret = validate::all_word_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")));
+            let lists_to_parse = lists::get_list_vec();
+            let ret = validate::all_word_validate(lists_to_parse.as_ref(), 
+                validate::word_to_vec(word_search.as_ref()
+                    .expect("Undefined word to search")));
+            lists_parsed = lists_to_parse;
             found = Some(ret);
+
         }
         if found.is_some() {
             validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);

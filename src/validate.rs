@@ -29,14 +29,13 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
         .to_owned()
 }
 
-pub fn all_word_validate(word_lookup : [u8; 5]) -> Vec<bool> {
+pub fn all_word_validate(all_lists : &Vec<lists::Lang>, word_lookup : [u8; 5]) -> Vec<bool> {
     /* for loop on all lists 
      * and call safe_validate each time */
-    let all_lists = lists::get_list_vec();
 
     let mut found : Vec<bool> = Vec::new();
 
-    for slist in &all_lists {
+    for slist in all_lists {
         let return_val = slist.get_filename();
         if return_val.is_none() {
             exit(1);

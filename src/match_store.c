@@ -70,8 +70,9 @@ struct data_for_parsing *convert_to_struct(size_t *pentries, const bool list_spe
 						arg_i += WORD_LIST_ARG_EXP;
 					}
 				}
-				else 
-				{
+				else if (cmp(argv[arg_i], "--validate", "-v")) {
+					exit(0);
+				} else {
 					/* argc is always unsigned 
 					 * same goes for arg_i (index) */
 					invalid_flag((unsigned)argc, (unsigned)arg_i, argv);
