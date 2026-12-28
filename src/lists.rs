@@ -9,7 +9,8 @@ pub enum Lang {
     EnNytWords,
     FrAllWords,
     LaAllWords,
-    LaCommonWords
+    LaCommonWords,
+    CustomWords
 }
 
 pub fn _print_results(list : read::WordList, word_count : usize) {
@@ -62,29 +63,20 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
     }
 }
 
-
-impl Lang { 
-
-    pub fn get_filename(&self) -> &'static str {
-        let name;
+impl Lang {
+    pub fn get_filename(&self) -> Option<&str> {
         match self {
-            Lang::EnAllWords => name="en_all_words.txt",
-            Lang::EnCommonWords => name="en_com_words.txt",
-            Lang::EnNytWords => name="en_nyt_words.txt",
-            Lang::FrAllWords => name="fr_all_words.txt",
-            Lang::LaAllWords => name="la_all_words.txt",
-            Lang::LaCommonWords => name="la_com_words.txt",
-            _=> {
-                eprintln!("Error: invalid enum passed to get_filename()");
-                name="unknown";
-            }
+            Lang::EnAllWords => Some("en_all_words.txt"),
+            Lang::EnCommonWords => Some("en_com_words.txt"),
+            Lang::EnNytWords => Some("en_nyt_words.txt"),
+            Lang::FrAllWords => Some("fr_all_words.txt"),
+            Lang::LaAllWords => Some("la_all_words.txt"),
+            Lang::LaCommonWords => Some("la_com_words.txt"),
+            Lang::CustomWords => None
         };
-        /* safe (rust) */
-        name
     }
 
-    pub fn lang_to_string(&self) -> &'static str
-    {
+    pub fn lang_to_string(&self) -> &'static str {
         match self {
             Lang::EnAllWords => "all english words",
             Lang::EnCommonWords => "common english words",
@@ -92,7 +84,7 @@ impl Lang {
             Lang::FrAllWords => "all french words",
             Lang::LaAllWords => "all latin words",
             Lang::LaCommonWords => "common latin words",
-            _ => "a custom word list"
+            Lang::CustomWords => "a custom word list"
         }
     }
 }

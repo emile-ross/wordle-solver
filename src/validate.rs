@@ -2,8 +2,7 @@ use crate::read;
 use crate::lists;
 
 pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
-    /* TODO: 
-     * binary search
+     /* TODO binary search
      * return if it doesn't 
      * continue parsing */
 
@@ -52,4 +51,3 @@ fn display_found(found : bool, list : lists::Lang)
         println!("Not found in : {list_name}");
     }
 }
-
