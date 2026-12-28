@@ -46,7 +46,7 @@ fn arguments_parsing(argv: Vec<String>) {
 
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
-    let mut file_path : Option<String> = None;
+    let mut file_type_specified : Option<lists::Lang> = None;
 
     /* iterates over the argument array with the i iterator */
     for (i, arg) in argv.iter().enumerate() {
@@ -59,7 +59,7 @@ fn arguments_parsing(argv: Vec<String>) {
             }
             word_search = Some(argv.get(i + 1)
                 .expect("Error: missing argument following -v flag")
-                .to_uppercase()
+                .to_uppercase() /* TODO keep reference of the old word and display it with the original capitalisation in the end print */
                 .to_owned());
 
         } else if arg == "-w" || arg == "--word-list" {
@@ -68,13 +68,7 @@ fn arguments_parsing(argv: Vec<String>) {
             let ret : lists::Lang = lists::convert_to_lang(list_specifier)
                 .expect("Unknown word list specifier");
             
-            let return_val = ret.get_filename();
-            if return_val.is_some() {
-                println!("Some Value");
-            } else {
-                exit(1);
-            }
-            file_path = Some(read::get_filepath(return_val.expect("No filename")));
+            file_type_specified = Some(ret);
 
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);
@@ -105,9 +99,19 @@ fn arguments_parsing(argv: Vec<String>) {
     if mode == Some(ParsingMode::Validate)
     {
         let (list, _count);
+        let mut lists_parsed : Vec<lists::Lang> = Vec::new();
 
-        if file_path.is_some() {
-            (list, _count) = read::read_words(&file_path.unwrap());
+        if file_type_specified.is_some() {
+
+            let filename = file_type_specified.unwrap().get_filename();
+            if filename.is_some() {
+                println!("Some Value");
+            } else {
+                exit(1);
+            }
+            let file_path : String = read::get_filepath(filename.expect("No filename"));
+            (list, _count) = read::read_words(&file_path);
+            lists_parsed.push(lists::Lang::CustomWords);/* since this is defined if we specify an irregular path */
             /* count is needed for binary search */
             let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
 
