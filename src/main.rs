@@ -100,15 +100,10 @@ fn arguments_parsing(argv: Vec<String>) {
     {
         let (list, _count);
         let mut lists_parsed : Vec<lists::Lang> = Vec::new();
+        let mut found : Option<Vec<bool>> = None;
 
         if file_type_specified.is_some() {
-
             let filename = file_type_specified.unwrap().get_filename();
-            if filename.is_some() {
-                println!("Some Value");
-            } else {
-                exit(1);
-            }
             let file_path : String = read::get_filepath(filename.expect("No filename"));
             (list, _count) = read::read_words(&file_path);
             lists_parsed.push(lists::Lang::CustomWords);/* since this is defined if we specify an irregular path */
@@ -122,7 +117,7 @@ fn arguments_parsing(argv: Vec<String>) {
                 println!("Word was not found in {list_name}");
             }
         } else {
-            validate::all_word_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")));
+            let ret = validate::all_word_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")));
         }
 
         let c_word = CString::new(word_search.as_ref()

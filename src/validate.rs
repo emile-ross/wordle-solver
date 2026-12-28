@@ -29,7 +29,7 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
         .to_owned()
 }
 
-pub fn all_word_validate(word_lookup : [u8; 5]) {
+pub fn all_word_validate(word_lookup : [u8; 5]) -> Vec<bool> {
     /* for loop on all lists 
      * and call safe_validate each time */
     let all_lists = lists::get_list_vec();
@@ -45,10 +45,11 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
         found.push(safe_validate(word_lookup, list));
     }
 
-    display_found(found, all_lists);
+    display_found(found.as_ref(), all_lists);
+    found
 }
 
-fn display_found(found : Vec<bool>, language : Vec<lists::Lang>) {
+fn display_found(found : &Vec<bool>, language : Vec<lists::Lang>) {
     for i in 0..language.len() {
         let list_name = language[i].lang_to_string();
         if found[i] {
