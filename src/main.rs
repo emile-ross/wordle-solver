@@ -29,7 +29,6 @@ fn main() {
         .iter()
         .map(|arg| arg.as_ptr())
         .collect();
-
     argv.push(std::ptr::null());
 
     let package_installed : bool = check_pkg(safe_args.get(0).
@@ -44,9 +43,9 @@ fn main() {
 }
 
 fn arguments_parsing(argv: Vec<String>) {
+
     let mut word_search: Option<String> = None;
     let mut mode : Option<ParsingMode> = None;
-
     let mut file_path : Option<String> = None;
 
     /* iterates over the argument array with the i iterator */
@@ -68,9 +67,14 @@ fn arguments_parsing(argv: Vec<String>) {
                 .expect("Error: missing next argument (expected word list specifier)");
             let ret : lists::Lang = lists::convert_to_lang(list_specifier)
                 .expect("Unknown word list specifier");
-
             
-            file_path = Some(read::get_filepath(ret.get_filename()));
+            let return_val = ret.get_filename();
+            if return_val.is_some() {
+                println!("Some Value");
+            } else {
+                exit(1);
+            }
+            file_path = Some(read::get_filepath(return_val.expect("No filename")));
 
         } else if arg == "--verbose" || arg == "--debug" {
             VERBOSE.store(true, Ordering::Relaxed);

@@ -16,8 +16,7 @@ pub fn safe_validate(word_lookup : [u8; 5], list : read::WordList) -> bool {
     false
 }
 
-pub fn word_to_vec(word: &String) -> [u8; 5]
-{
+pub fn word_to_vec(word: &String) -> [u8; 5] {
     word.as_bytes()
         .try_into()
         .expect("The word doesn't contain 5 letters")
@@ -35,14 +34,19 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
     let all_lists = lists::get_list_vec();
 
     for slist in all_lists {
-        let (list, _count) = read::read_words(&read::get_filepath(slist.get_filename()));
+        let return_val = slist.get_filename();
+        if return_val.is_some() {
+            println!("Found path");
+        } else {
+            exit(1);
+        }
+        let (list, _count) = read::read_words(&read::get_filepath(return_val.expect("Filename undefined")));
         let found = safe_validate(word_lookup, list);
         display_found(found, slist);
     }
 }
 
-fn display_found(found : bool, list : lists::Lang)
-{
+fn display_found(found : bool, list : lists::Lang) {
     let list_name = list.lang_to_string();
 
     if found {
