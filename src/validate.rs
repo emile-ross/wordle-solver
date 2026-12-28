@@ -34,13 +34,11 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
      * and call safe_validate each time */
     let all_lists = lists::get_list_vec();
 
-    let found : Vec<bool> = Vec::new();
+    let mut found : Vec<bool> = Vec::new();
 
-    for slist in all_lists {
+    for slist in &all_lists {
         let return_val = slist.get_filename();
-        if return_val.is_some() {
-            println!("Found path");
-        } else {
+        if return_val.is_none() {
             exit(1);
         }
         let (list, _count) = read::read_words(&read::get_filepath(return_val.expect("Filename undefined")));
@@ -50,12 +48,14 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
     display_found(found, all_lists);
 }
 
-fn display_found(list : Vec<bool, lists::Lang>) {
-    for (found, language) in list {
-        if found {
+fn display_found(found : Vec<bool>, language : Vec<lists::Lang>) {
+    for i in 0..language.len() {
+        let list_name = language[i].lang_to_string();
+        if found[i] {
             println!("Found in : {list_name}");
         } else {
             println!("Not found in : {list_name}");
         }
     }
 }
+

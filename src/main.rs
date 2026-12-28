@@ -104,7 +104,6 @@ fn arguments_parsing(argv: Vec<String>) {
 
     if mode == Some(ParsingMode::Validate)
     {
-        println!("Entering validating part");
         let (list, _count);
 
         if file_path.is_some() {
