@@ -50,12 +50,12 @@ pub fn all_word_validate(word_lookup : [u8; 5]) {
     display_found(found, all_lists);
 }
 
-fn display_found(found : bool, list : lists::Lang) {
-    let list_name = list.lang_to_string();
-
-    if found {
-        println!("Found in : {list_name}");
-    } else {
-        println!("Not found in : {list_name}");
+fn display_found(list : Vec<bool, lists::Lang>) {
+    for (found, language) in list {
+        if found {
+            println!("Found in : {list_name}");
+        } else {
+            println!("Not found in : {list_name}");
+        }
     }
 }
