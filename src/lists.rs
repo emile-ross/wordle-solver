@@ -59,6 +59,7 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
 
         "la-all" | "latin-all" | "la" | "latin" => Some(Lang::LaAllWords),
         "la-com" | "la-common" | "latin-common" => Some(Lang::LaCommonWords),
+        "custom" | "c" | "custom-list" => Some(Lang::CustomWords),
         _ => None,
     }
 }
