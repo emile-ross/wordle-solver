@@ -64,7 +64,7 @@ pub fn convert_to_lang(src_language: &String) -> Option<Lang>
 }
 
 impl Lang {
-    pub fn get_filename(&self) -> Option<&str> {
+    pub fn get_filename(&self) -> Option<&'static str> {
         match self {
             Lang::EnAllWords => Some("en_all_words.txt"),
             Lang::EnCommonWords => Some("en_com_words.txt"),
@@ -73,7 +73,7 @@ impl Lang {
             Lang::LaAllWords => Some("la_all_words.txt"),
             Lang::LaCommonWords => Some("la_com_words.txt"),
             Lang::CustomWords => None
-        };
+        }
     }
 
     pub fn lang_to_string(&self) -> &'static str {

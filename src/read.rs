@@ -1,5 +1,4 @@
 pub type WordList = Vec<[u8; 5]>;
-use crate::lists;
 
 pub fn read_words(filename: &str) -> (WordList, usize) {
     let array: WordList = std::fs::read_to_string(filename)
