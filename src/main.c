@@ -10,6 +10,13 @@ int c_main(const bool package_installed, const int argc, const char *restrict ar
 	 * true: finds all possible words matching all criterias
 	 * false: tries to make a pattern with the letter colour */
 
+	/* rust loop check */
+	for (int i = 0; i < argc; i++)
+	{
+		if (cmp(argv[i], "--validate", "-v"))
+			exit(0);
+	}
+
 	if (argc >= 2)  /* or else there's nothing */
 	{
 		int flag_r = ARGS_BEFORE_FLAG_BASE;
