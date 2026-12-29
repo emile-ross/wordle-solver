@@ -103,7 +103,7 @@ fn arguments_parsing(argv: Vec<String>) {
     {
         let (list, _count);
         let mut lists_parsed : Vec<lists::Lang> = Vec::new();
-        let mut found : Option<Vec<bool>> = None;
+        let found : Option<Vec<bool>>;
 
         if file_type_specified.is_some() {
             let filename = file_type_specified.unwrap().get_filename();
@@ -114,7 +114,6 @@ fn arguments_parsing(argv: Vec<String>) {
             let word_found : bool = validate::safe_validate(validate::word_to_vec(word_searched.as_ref().expect("Undefined word to search")), list);
             found = Some(vec![word_found]);
 
-            let list_name = lists::Lang::EnAllWords.lang_to_string();
         } else {
             let lists_to_parse = lists::get_list_vec();
             let ret = validate::all_word_validate(lists_to_parse.as_ref(), 
@@ -124,8 +123,8 @@ fn arguments_parsing(argv: Vec<String>) {
             found = Some(ret);
 
         }
+        println!("Searching for \'{}\'", original_word.unwrap());
         validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);
-        println!("Searched for \'{}\'", original_word.unwrap());
     }
 }
 

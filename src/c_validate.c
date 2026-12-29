@@ -1,6 +1,7 @@
 #include "include/header.h"
 
-/* unused */
+/* this is fully sitting unused as of version 1.6.1 
+ * released on 2026-12-28 */
 void validate_word(char *command_word_string)
 {
 	bool word_matches = false;

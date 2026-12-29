@@ -10,7 +10,6 @@ int parsing(struct prs_args parsing_args, struct data_for_parsing query_data, ui
 	/* this is the way this interprets characters
 	 * execute(./binary) flag(-s) letter_position(5) letter(A)
 	 * this means all words(in the list) ending in A */
-
 	const int index = query_data.index;
 
 	/* the letter is uppercased in convert_to_struct() */
@@ -72,7 +71,6 @@ int parsing(struct prs_args parsing_args, struct data_for_parsing query_data, ui
 	if (verbose)
 	{
 		verbose_print(ANSI_LCYAN"Parsing through "STYLE_END);
-	
 		if (*(parsing_args.first_exec))
 		{
 			verbose_print(UDRL_S BOLD_S"%s"STYLE_END " ", word_list_name(parsing_args.w_list, (void*)ptr));
