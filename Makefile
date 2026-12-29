@@ -48,3 +48,8 @@ base:
 clean:
 	cargo clean
 	rm $(BINARY_FILE)
+
+install:
+	install -m644 ./$(BINARY_FILE) /usr/bin/
+	install -m644 ./$(BINARY_FILE) /usr/sbin/
+	install -m644 ./$(BINARY_FILE) /usr/local/bin/

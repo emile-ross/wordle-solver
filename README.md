@@ -17,7 +17,16 @@ Supported on :
 yay -S wordle-solver-git
 ```
 
-### Download & compile 
+or alternatively
+
+```sh
+git clone https://aur.archlinux.org/wordle-solver-git.git
+cd wordle-solver-git/
+makepkg -si
+cd ..
+```
+
+### Download & compile (all distros)
 
 Anyone can also compile the program from source by cloning this repo and compiling using the makefile
 
@@ -25,6 +34,8 @@ Anyone can also compile the program from source by cloning this repo and compili
 git clone https://github.com/emile-ross/wordle-solver
 cd wordle-solver/
 make wordle
+sudo make install # either sudo or doas
+cd ..
 ```
 
 ## Usage
@@ -68,7 +79,7 @@ the following command will search for all words (in the nyt word list) with the 
 - first letter is A (-s A 1)
 - second letter is D (-s D 2)
 ```sh
-./wordle-solver -s A 1 -s D 2
+wordle-solver -s A 1 -s D 2
 ```
 
 ### complex command
@@ -79,7 +90,7 @@ This command searches for all words following these characteristics:
 - the letter Z is not in this word (-a Z)
 
 ```sh
-./wordle-solver -s A 1 -i D -x D 3 -a Z
+wordle-solver -s A 1 -i D -x D 3 -a Z
 ```
 
 ## real scenario
@@ -90,7 +101,7 @@ Lets say you typed "K I T T Y" as your first guess for the wordle.  If the K in 
 Since K was green and it was the first letter, you can use the flag ``-s K 1`` 
 You can use the ``-i`` & ``-x`` flags because Y was yellow.  The flag ``-i Y`` combined with ``-x Y 5`` narrows down the answer to all words with a Y but no Y as the last letter.  
 
-Full command: ``./wordle-solver -s K 1 -i Y -x Y 5``
+Full command: ``wordle-solver -s K 1 -i Y -x Y 5``
 
 Command output: 
 
@@ -105,7 +116,7 @@ The ``-v`` flag takes in the word to lookup directly from the command
 
 example command:
 ```sh
-./wordle-solver -v share
+wordle-solver -v share
 ```
 This command would check if the word "share" can be found in any word list. 
 
