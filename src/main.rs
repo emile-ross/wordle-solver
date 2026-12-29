@@ -43,7 +43,8 @@ fn main() {
 }
 
 fn arguments_parsing(argv: Vec<String>) {
-    let mut word_search: Option<String> = None;
+    let mut word_searched: Option<String> = None;
+    let mut original_word: Option<&str> = None;
     let mut mode : Option<ParsingMode> = None;
     let mut file_type_specified : Option<lists::Lang> = None;
 
@@ -56,9 +57,12 @@ fn arguments_parsing(argv: Vec<String>) {
                 errors::duplicate_modes();
                 exit(1);
             }
-            word_search = Some(argv.get(i + 1)
-                .expect("Error: missing argument following -v flag")
-                .to_uppercase() /* TODO keep reference of the old word and display it with the original capitalisation in the end print */
+            original_word = Some(argv.get(i + 1)
+                .expect("Error: missing argument following -v flag"));
+
+            word_searched = Some(original_word
+                .unwrap()
+                .to_uppercase()
                 .to_owned());
 
         } else if arg == "-w" || arg == "--word-list" {
@@ -107,20 +111,21 @@ fn arguments_parsing(argv: Vec<String>) {
             (list, _count) = read::read_words(&file_path);
             lists_parsed.push(lists::Lang::CustomWords);/* since this is defined if we specify an irregular path */
             /* count is needed for binary search */
-            let word_found : bool = validate::safe_validate(validate::word_to_vec(word_search.as_ref().expect("Undefined word to search")), list);
+            let word_found : bool = validate::safe_validate(validate::word_to_vec(word_searched.as_ref().expect("Undefined word to search")), list);
             found = Some(vec![word_found]);
 
             let list_name = lists::Lang::EnAllWords.lang_to_string();
         } else {
             let lists_to_parse = lists::get_list_vec();
             let ret = validate::all_word_validate(lists_to_parse.as_ref(), 
-                validate::word_to_vec(word_search.as_ref()
+                validate::word_to_vec(word_searched.as_ref()
                     .expect("Undefined word to search")));
             lists_parsed = lists_to_parse;
             found = Some(ret);
 
         }
         validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);
+        println!("Searched for \'{}\'", original_word.unwrap());
     }
 }
 
