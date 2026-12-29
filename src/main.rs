@@ -19,8 +19,15 @@ static VERBOSE: AtomicBool = AtomicBool::new(false);
 
 fn main() {
     let safe_args : Vec<String> = std::env::args().collect();
+    if let Some(args) = safe_args.get(1) {
+        if args == "--version" || args == "-V" {
+            println!("wordle-solver v{}", env!("CARGO_PKG_VERSION"));
+            println!("By Emile Ross");
+            println!("https://github.com/emile-ross/wordle-solver");
+            return;
+        }
+    }
     arguments_parsing(safe_args.as_ref());
-
 
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
@@ -32,8 +39,7 @@ fn main() {
         .collect();
     argv.push(std::ptr::null());
 
-    let package_installed : bool = check_pkg(&safe_args.get(0).
-        expect("Expected a first argument in the command (command name)").clone());
+    let package_installed = check_pkg(&safe_args[0]);
     let argc : c_int = (arguments.len()) as c_int;
 
     /* execute C code after everything in rust is done
@@ -86,11 +92,6 @@ fn arguments_parsing(argv: &Vec<String>) {
             } else if mode != Some(ParsingMode::Solver) {
                 errors::duplicate_modes();
             }
-        } else if arg == "--version" {
-            println!("wordle-solver version: {}", env!("CARGO_PKG_VERSION"));
-            println!("By Emile Ross");
-            println!("source code: https://github.com/emile-ross/wordle-solver");
-            exit(0);
         }
     }
 

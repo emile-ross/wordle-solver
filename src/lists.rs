@@ -48,7 +48,7 @@ pub fn print_results(list : read::WordList, word_count : usize) {
 
 pub fn convert_to_lang(src_language: &String) -> Option<Lang> {
     /* attempt to match the filename with the language */
-    let language : String = src_language.to_lowercase().to_string();
+    let language : &String = &src_language.to_lowercase();
 
     match language.as_str() {
         "en-all" | "en" | "all" => Some(Lang::EnAllWords),
