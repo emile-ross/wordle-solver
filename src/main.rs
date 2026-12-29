@@ -19,7 +19,8 @@ static VERBOSE: AtomicBool = AtomicBool::new(false);
 
 fn main() {
     let safe_args : Vec<String> = std::env::args().collect();
-    arguments_parsing(safe_args.clone());
+    arguments_parsing(safe_args.as_ref());
+
 
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
@@ -31,7 +32,7 @@ fn main() {
         .collect();
     argv.push(std::ptr::null());
 
-    let package_installed : bool = check_pkg(safe_args.get(0).
+    let package_installed : bool = check_pkg(&safe_args.get(0).
         expect("Expected a first argument in the command (command name)").clone());
     let argc : c_int = (arguments.len()) as c_int;
 
@@ -42,7 +43,7 @@ fn main() {
     }
 }
 
-fn arguments_parsing(argv: Vec<String>) {
+fn arguments_parsing(argv: &Vec<String>) {
     let mut word_searched: Option<String> = None;
     let mut original_word: Option<&str> = None;
     let mut mode : Option<ParsingMode> = None;
@@ -128,7 +129,8 @@ fn arguments_parsing(argv: Vec<String>) {
     }
 }
 
-fn _get_letter(data_ch: &mut char, argument: String) {
+#[allow(dead_code)]
+fn get_letter(data_ch: &mut char, argument: String) {
     let char_vec: Vec<char> = argument.chars().collect();
     *data_ch = char_vec[0];
     for letter in argument.chars() {
@@ -136,7 +138,7 @@ fn _get_letter(data_ch: &mut char, argument: String) {
     }
 }
 
-fn check_pkg(package_name: String) -> bool {
+fn check_pkg(package_name: &str) -> bool {
     let is_installed: bool = which::which(package_name).is_ok();
     if VERBOSE.load(Ordering::Relaxed) {
         println!("Package is installed: {is_installed}");
