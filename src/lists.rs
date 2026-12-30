@@ -13,6 +13,7 @@ pub enum Lang {
     CustomWords
 }
 
+#[allow(dead_code)]
 pub fn print_results(list : read::WordList, word_count : usize) {
     /* TODO: add displayed_max */
     let max_display_items : usize = 100;

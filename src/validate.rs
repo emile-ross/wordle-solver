@@ -1,3 +1,4 @@
+use colorize::AnsiColor;
 use crate::exit;
 use crate::read;
 use crate::lists;
@@ -23,6 +24,7 @@ pub fn word_to_vec(word: &String) -> [u8; 5] {
         .expect("The word doesn't contain 5 letters")
 }
 
+#[allow(dead_code)]
 pub fn vec_to_word(word : [u8; 5]) -> String {
     std::str::from_utf8(&word)
         .unwrap()
@@ -51,7 +53,8 @@ pub fn display_found(found : &Vec<bool>, language : Vec<lists::Lang>) {
     for i in 0..language.len() {
         let list_name = language[i].lang_to_string();
         if found[i] {
-            println!("Found in : {list_name}");
+            println!("Found in : {}",
+            list_name.bold());
         } else {
             println!("Not found in : {list_name}");
         }

@@ -1,3 +1,4 @@
+use colorize::AnsiColor;
 use std::ffi::CString;
 use std::os::raw::{c_char, c_int};
 use std::process::exit;
@@ -125,7 +126,9 @@ fn arguments_parsing(argv: &Vec<String>) {
             found = Some(ret);
 
         }
-        println!("Searching for \'{}\'", original_word.unwrap());
+    
+        let colored = format!("{}", original_word.unwrap().underlined());
+        println!("Searching for \'{}\'", colored);
         validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);
     }
 }
