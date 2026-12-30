@@ -19,6 +19,7 @@ enum ParsingMode {
 static VERBOSE: AtomicBool = AtomicBool::new(false);
 
 fn main() {
+    let package_installed = check_pkg(&safe_args[0]);
     let safe_args : Vec<String> = std::env::args().collect();
     if let Some(args) = safe_args.get(1) {
         if args == "--version" || args == "-V" {
@@ -40,7 +41,6 @@ fn main() {
         .collect();
     argv.push(std::ptr::null());
 
-    let package_installed = check_pkg(&safe_args[0]);
     let argc : c_int = (arguments.len()) as c_int;
 
     /* execute C code after everything in rust is done
@@ -127,8 +127,7 @@ fn arguments_parsing(argv: &Vec<String>) {
 
         }
     
-        let colored = format!("{}", original_word.unwrap().underlined());
-        println!("Searching for \'{}\'", colored);
+        println!("Searching for \'{}\'", original_word.unwrap().to_owned().underlined());
         validate::display_found(found.expect("Undefined found vector").as_ref(), lists_parsed);
     }
 }
@@ -142,7 +141,7 @@ fn get_letter(data_ch: &mut char, argument: String) {
     }
 }
 
-fn check_pkg(package_name: &str) -> bool {
+pub fn check_pkg(package_name: &str) -> bool {
     let is_installed: bool = which::which(package_name).is_ok();
     if VERBOSE.load(Ordering::Relaxed) {
         println!("Package is installed: {is_installed}");
