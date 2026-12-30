@@ -19,7 +19,6 @@ enum ParsingMode {
 static VERBOSE: AtomicBool = AtomicBool::new(false);
 
 fn main() {
-    let package_installed = check_pkg(&safe_args[0]);
     let safe_args : Vec<String> = std::env::args().collect();
     if let Some(args) = safe_args.get(1) {
         if args == "--version" || args == "-V" {
@@ -29,7 +28,8 @@ fn main() {
             return;
         }
     }
-    arguments_parsing(safe_args.as_ref());
+    let package_installed = check_pkg(&safe_args[0]);
+    arguments_parsing(package_installed, safe_args.as_ref());
 
     let arguments: Vec<CString> = std::env::args()
         .map(|arg| CString::new(arg).unwrap())
@@ -50,7 +50,7 @@ fn main() {
     }
 }
 
-fn arguments_parsing(argv: &Vec<String>) {
+fn arguments_parsing(package_installed : bool, argv: &Vec<String>) {
     let mut word_searched: Option<String> = None;
     let mut original_word: Option<&str> = None;
     let mut mode : Option<ParsingMode> = None;
@@ -110,7 +110,7 @@ fn arguments_parsing(argv: &Vec<String>) {
 
         if file_type_specified.is_some() {
             let filename = file_type_specified.unwrap().get_filename();
-            let file_path : String = read::get_filepath(filename.expect("No filename"));
+            let file_path : String = read::get_filepath(package_installed, filename.expect("No filename"));
             (list, _count) = read::read_words(&file_path);
             lists_parsed.push(lists::Lang::CustomWords);/* since this is defined if we specify an irregular path */
             /* count is needed for binary search */
@@ -119,7 +119,9 @@ fn arguments_parsing(argv: &Vec<String>) {
 
         } else {
             let lists_to_parse = lists::get_list_vec();
-            let ret = validate::all_word_validate(lists_to_parse.as_ref(), 
+            let ret = validate::all_word_validate(
+                package_installed,
+                lists_to_parse.as_ref(), 
                 validate::word_to_vec(word_searched.as_ref()
                     .expect("Undefined word to search")));
             lists_parsed = lists_to_parse;

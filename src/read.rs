@@ -1,7 +1,5 @@
 pub type WordList = Vec<[u8; 5]>;
 
-use crate::check_pkg;
-
 pub fn read_words(filename: &str) -> (WordList, usize) {
     let array: WordList = std::fs::read_to_string(filename)
         .expect("Failed to read file")
@@ -17,10 +15,10 @@ pub fn read_words(filename: &str) -> (WordList, usize) {
     return (array.clone(), array.len());
 }
 
-pub fn get_filepath(name : &'static str) -> String {
+pub fn get_filepath(package_installed : bool, name : &'static str) -> String {
     /* TODO add function checking if installed */
     let directory;
-    if check_pkg() {
+    if package_installed {
         directory = "./lists";
     } else {
         directory = "/usr/lib/wordle-solver/";

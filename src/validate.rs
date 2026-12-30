@@ -31,7 +31,7 @@ pub fn vec_to_word(word : [u8; 5]) -> String {
         .to_owned()
 }
 
-pub fn all_word_validate(all_lists : &Vec<lists::Lang>, word_lookup : [u8; 5]) -> Vec<bool> {
+pub fn all_word_validate(package_installed : bool, all_lists : &Vec<lists::Lang>, word_lookup : [u8; 5]) -> Vec<bool> {
     /* for loop on all lists 
      * and call safe_validate each time */
 
@@ -42,7 +42,7 @@ pub fn all_word_validate(all_lists : &Vec<lists::Lang>, word_lookup : [u8; 5]) -
         if return_val.is_none() {
             exit(1);
         }
-        let (list, _count) = read::read_words(&read::get_filepath(return_val.expect("Filename undefined")));
+        let (list, _count) = read::read_words(&read::get_filepath(package_installed, return_val.expect("Filename undefined")));
         found.push(safe_validate(word_lookup, list));
     }
 
