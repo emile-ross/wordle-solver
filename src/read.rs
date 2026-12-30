@@ -11,18 +11,15 @@ pub fn read_words(filename: &str) -> (WordList, usize) {
                 .unwrap_or_else(|_| panic!("Invalid word: '{line}'"))
         })
         .collect();
-
     return (array.clone(), array.len());
 }
 
 pub fn get_filepath(package_installed : bool, name : &'static str) -> String {
-    /* TODO add function checking if installed */
     let directory;
     if package_installed {
-        directory = "./lists";
+        directory = "/usr/share/wordle-solver/word_list_files";
     } else {
-        directory = "/usr/lib/wordle-solver/";
+        directory = "./lists";
     }
-
     format!("{directory}/{name}")
 }
