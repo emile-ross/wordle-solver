@@ -50,14 +50,20 @@ pub fn all_word_validate(package_installed : bool, all_lists : &Vec<lists::Lang>
 }
 
 pub fn display_found(found : &Vec<bool>, language : Vec<lists::Lang>) {
+    let mut was_found_once : bool = false;
     for i in 0..language.len() {
         let list_name = language[i].lang_to_string();
         if found[i] {
             println!("Found in : {}",
-            list_name.bold());
+                list_name.bold());
+            was_found_once = true;
         } else {
             println!("Not found in : {list_name}");
         }
+    }
+    if !was_found_once {
+        println!("{}", 
+            "Not found in any word list".red().bold());
     }
 }
 
